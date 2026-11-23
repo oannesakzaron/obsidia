@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souss Sourire — Cabinet dentaire à Agadir</title>
+<meta name="description" content="Cabinet dentaire Souss Sourire à Agadir : soins, détartrage, blanchiment, implants, orthodontie et soins enfants. Rendez-vous rapide sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f2533;--ink-2:#3c5666;--muted:#6c8391;--line:#e3edf0;--teal:#0e9f8e;--teal-2:#0b8576;--mint:#e7f6f3;--sky:#f3f9fb;--coral:#ff7a59;--bg:#ffffff;--radius:24px;--shadow:0 24px 60px -24px rgba(15,37,51,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;background:var(--mint);padding:6px 14px;border-radius:999px}
+h2{font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:16px 0}
+h2 em{font-style:normal;color:var(--teal)}
+.lead{color:var(--muted);font-size:1.07rem;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:700;transition:transform .25s,background .25s;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 12px 28px -12px rgba(14,159,142,.8)}
+.btn-teal:hover{background:var(--teal-2)}
+.btn-light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+.topbar{background:var(--ink);color:#cfe1e8;font-size:.85rem}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 20px;flex-wrap:wrap}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border .3s}
+.nav.solid{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--teal);display:grid;place-items:center}
+.logo svg{width:22px;height:22px}
+.logo span{color:var(--teal)}
+.menu{display:flex;gap:30px;list-style:none;font-weight:600;font-size:.95rem;color:var(--ink-2)}
+.menu a:hover{color:var(--teal)}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+.hero{background:linear-gradient(180deg,var(--sky),#fff);padding:60px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--teal);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.18em;background:var(--mint);z-index:-1;border-radius:4px}
+.hero p{font-size:1.12rem;color:var(--muted);margin:22px 0 32px;max-width:520px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;align-items:center;gap:16px;margin-top:38px}
+.faces{display:flex}
+.faces span{width:40px;height:40px;border-radius:50%;border:3px solid #fff;margin-left:-10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem}
+.faces span:first-child{margin-left:0}
+.trust small{color:var(--muted);display:block}
+.trust b{font-size:1rem}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:32px;aspect-ratio:5/4;object-fit:cover;width:100%;box-shadow:var(--shadow);background:#d8ecef}
+.float{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:.9rem;animation:bob 5s ease-in-out infinite}
+.float b{display:block;font-size:1rem}
+.float small{color:var(--muted)}
+.float .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem}
+.f1{left:-28px;bottom:36px}.f2{right:-18px;top:30px;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+.logos{border-block:1px solid var(--line);padding:26px 0}
+.logos .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.95rem}
+.logos span::before{content:"✓ ";color:var(--teal)}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.svc figure{aspect-ratio:16/10;overflow:hidden;background:#d8ecef}
+.svc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.svc:hover img{transform:scale(1.06)}
+.svc .body{padding:24px;flex:1;display:flex;flex-direction:column}
+.svc h3{font-size:1.25rem;letter-spacing:-.01em}
+.svc p{color:var(--muted);font-size:.95rem;margin:8px 0 16px;flex:1}
+.svc .more{font-weight:700;color:var(--teal);font-size:.92rem}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.mini div{background:var(--sky);border-radius:20px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.mini .ic{flex:0 0 44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;font-size:1.3rem}
+.mini b{display:block}
+.mini small{color:var(--muted)}
+
+.doctor{background:var(--ink);color:#d9e7ec}
+.doctor .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.doctor img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;background:#1d3b4d}
+.doctor h2{color:#fff}
+.doctor .eyebrow{background:rgba(14,159,142,.18);color:#5fe0cf}
+.doctor .lead{color:#a9c1cb}
+.creds{list-style:none;margin:28px 0;display:grid;gap:14px}
+.creds li{display:flex;gap:14px;align-items:center}
+.creds li::before{content:"";flex:0 0 26px;height:26px;border-radius:8px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:26px}
+.stats b{display:block;font-size:2.2rem;color:#fff;letter-spacing:-.03em}
+.stats small{color:#a9c1cb}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+.step{border-top:3px solid var(--line);padding-top:22px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-weight:800;color:var(--teal);font-size:.95rem}
+.step.on{border-color:var(--teal)}
+.step h3{margin:10px 0 6px;font-size:1.15rem}
+.step p{color:var(--muted);font-size:.94rem}
+
+.reviews{background:var(--sky)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.quote{background:#fff;border-radius:var(--radius);padding:30px;border:1px solid var(--line)}
+.quote .stars{color:#f5b301;letter-spacing:3px}
+.quote p{margin:14px 0 20px;color:var(--ink-2)}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.who small{display:block;color:var(--muted)}
+
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+details{border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:12px;transition:background .2s}
+details[open]{background:var(--sky)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:1.5rem;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px}
+
+.rdv{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:32px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.rdv-info{position:relative;color:#fff;padding:50px;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink)}
+.rdv-info img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.rdv-info::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,37,51,.25) 0%,rgba(15,37,51,.85) 45%,rgba(15,37,51,.97) 100%);z-index:0}
+.rdv-info > *:not(img){position:relative;z-index:1}
+.rdv-info h3{font-size:1.8rem;letter-spacing:-.02em;margin-bottom:16px}
+.rdv-info table{width:100%;border-collapse:collapse;font-size:.95rem}
+.rdv-info td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.rdv-info td:last-child{text-align:right}
+.urgent{margin-top:20px;background:var(--coral);border-radius:14px;padding:14px 18px;font-weight:600}
+.rdv-form{padding:50px;background:#fff}
+form{display:grid;gap:14px;margin-top:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:.84rem;font-weight:600;color:var(--ink-2);display:grid;gap:6px}
+input,select,textarea{font-family:inherit;font-size:1rem;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--sky);outline:none;color:var(--ink);transition:border .2s,background .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);background:#fff}
+textarea{resize:vertical;min-height:90px}
+
+footer{padding:50px 0 34px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+.demo-note{background:var(--mint);color:var(--teal-2);font-size:.8rem;text-align:center;padding:8px 16px}
+.wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(37,211,102,.6);z-index:40;transition:transform .25s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;fill:#fff}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media (max-width:960px){
+  .hero .wrap,.doctor .wrap,.faq-grid,.rdv{grid-template-columns:1fr;gap:40px}
+  .rdv{gap:0}
+  .services,.quotes,.mini{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .f1{left:10px}.f2{right:10px}
+  section{padding:80px 0}
+  .rdv-info,.rdv-form{padding:32px 22px}
+  .rdv-info{min-height:420px}
+}
+@media (max-width:760px){
+  .menu,.nav .btn{display:none}
+  .burger{display:block}
+  .menu.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#fff;padding:24px 20px;gap:18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.3)}
+  .row{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .topbar .wrap span:last-child{display:none}
+  .float{font-size:.8rem;padding:10px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span>📍 Avenue Hassan II, Agadir · Lun–Ven 9h–19h, Sam 9h–13h</span><span>📞 05 00 00 00 00</span></div></div>
+
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i><svg viewBox="0 0 24 24" fill="white"><path d="M12 3c-2-1.3-5-1.5-6.6.3C3.6 5.4 4.2 9 5.2 12c.8 2.4 1 5 1.8 7.3.4 1.2 1.9 1.3 2.4.1L11 15c.3-.8 1.6-.8 1.9 0l1.6 4.4c.5 1.2 2 1.1 2.4-.1.8-2.3 1-4.9 1.8-7.3 1-3 1.6-6.6-.2-8.7C16.9 1.5 14 1.7 12 3z"/></svg></i>Souss <span>Sourire</span></a>
+  <ul class="menu" id="menu">
+    <li><a href="#soins">Soins</a></li>
+    <li><a href="#equipe">Équipe</a></li>
+    <li><a href="#parcours">Votre visite</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn btn-teal" href="#rdv">Prendre rendez-vous</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="eyebrow reveal">Cabinet dentaire · Agadir</span>
+    <h1 class="reveal d1" style="margin-top:18px">Votre plus beau <em>sourire</em>, sans stress.</h1>
+    <p class="reveal d2">Soins, détartrage, blanchiment, implants et orthodontie. Une équipe douce et à l'écoute, du matériel moderne et des devis clairs avant chaque traitement.</p>
+    <div class="hero-cta reveal d2">
+      <a href="#rdv" class="btn btn-teal">Prendre rendez-vous →</a>
+      <a href="tel:+212500000000" class="btn btn-light">📞 Appeler le cabinet</a>
+    </div>
+    <div class="trust reveal d3">
+      <div class="faces"><span style="background:#0e9f8e">S</span><span style="background:#ff7a59">K</span><span style="background:#3c5666">M</span><span style="background:#f5b301">A</span></div>
+      <div><b>★ 4.9 / 5</b><small>plus de 300 patients satisfaits</small></div>
+    </div>
+  </div>
+  <div class="hero-visual reveal d1">
+    <img src="images/hero.jpg" alt="Salle de soins moderne du cabinet Souss Sourire" fetchpriority="high">
+    <div class="float f1"><span class="ic" style="background:var(--mint)">🗓️</span><div><b>RDV sous 48h</b><small>urgences le jour même</small></div></div>
+    <div class="float f2"><span class="ic" style="background:#fff1ec">🛡️</span><div><b>Stérilisation</b><small>normes strictes</small></div></div>
+  </div>
+</div></header>
+
+<div class="logos"><div class="wrap"><span>Mutuelles & CNSS acceptées</span><span>Paiement en plusieurs fois</span><span>Devis gratuit</span><span>Parking à proximité</span><span>Français · العربية · English</span></div></div>
+
+<section id="soins"><div class="wrap">
+  <div class="head"><div class="reveal"><span class="eyebrow">Nos soins</span><h2>Des soins complets,<br><em>pour toute la famille</em>.</h2></div><p class="lead reveal d1">Du contrôle annuel aux traitements esthétiques, tout se fait au cabinet.</p></div>
+  <div class="services">
+    <article class="svc reveal"><figure><img src="images/care.jpg" alt="Dentiste examinant un patient" loading="lazy"></figure><div class="body"><h3>Soins & détartrage</h3><p>Caries, détartrage, polissage et contrôle. Sans douleur, avec anesthésie douce.</p><a class="more" href="#rdv">Prendre RDV →</a></div></article>
+    <article class="svc reveal d1"><figure><img src="images/whitening.jpg" alt="Sourire éclatant après blanchiment" loading="lazy"></figure><div class="body"><h3>Blanchiment & esthétique</h3><p>Blanchiment professionnel, facettes et design du sourire, en toute sécurité.</p><a class="more" href="#rdv">Prendre RDV →</a></div></article>
+    <article class="svc reveal d2"><figure><img src="images/kids.jpg" alt="Enfant souriant chez le dentiste" loading="lazy"></figure><div class="body"><h3>Dentisterie pour enfants</h3><p>Première visite ludique, prévention et soins adaptés aux plus petits.</p><a class="more" href="#rdv">Prendre RDV →</a></div></article>
+  </div>
+  <div class="mini">
+    <div class="reveal"><span class="ic">🔩</span><div><b>Implants</b><small>Remplacement durable des dents manquantes</small></div></div>
+    <div class="reveal d1"><span class="ic">😁</span><div><b>Orthodontie</b><small>Appareils classiques et gouttières invisibles</small></div></div>
+    <div class="reveal d2"><span class="ic">👑</span><div><b>Couronnes & prothèses</b><small>Céramique esthétique, résultat naturel</small></div></div>
+  </div>
+</div></section>
+
+<section class="doctor" id="equipe"><div class="wrap">
+  <img class="reveal" src="images/doctor.jpg" alt="Dr. Salma Amrani, chirurgienne-dentiste" loading="lazy">
+  <div class="reveal d1">
+    <span class="eyebrow">Votre dentiste</span>
+    <h2>Dr. Salma Amrani</h2>
+    <p class="lead">Chirurgienne-dentiste, elle a fondé Souss Sourire avec une idée simple : expliquer chaque soin, ne jamais presser le patient, et proposer un devis clair avant de commencer.</p>
+    <ul class="creds">
+      <li>Diplômée de la Faculté de Médecine Dentaire</li>
+      <li>Formations continues en implantologie et esthétique</li>
+      <li>Consultations en français, arabe, amazigh et anglais</li>
+    </ul>
+    <div class="stats"><div><b>12</b><small>ans d'expérience</small></div><div><b>5 000+</b><small>patients soignés</small></div><div><b>4.9★</b><small>note moyenne</small></div></div>
+  </div>
+</div></section>
+
+<section id="parcours"><div class="wrap">
+  <div class="head"><div class="reveal"><span class="eyebrow">Votre visite</span><h2>Simple, du premier message<br>au <em>sourire final</em>.</h2></div></div>
+  <div class="steps">
+    <div class="step on reveal"><h3>Rendez-vous</h3><p>Par WhatsApp, téléphone ou formulaire, réponse sous 2 h.</p></div>
+    <div class="step reveal d1"><h3>Bilan complet</h3><p>Examen, radio si besoin, et explication de chaque option.</p></div>
+    <div class="step reveal d2"><h3>Devis clair</h3><p>Prix détaillé avant tout traitement. Aucune surprise.</p></div>
+    <div class="step reveal d3"><h3>Soins & suivi</h3><p>Traitement en douceur, puis rappel pour votre contrôle.</p></div>
+  </div>
+</div></section>
+
+<section class="reviews"><div class="wrap">
+  <div class="head"><div class="reveal"><span class="eyebrow">Avis patients</span><h2>Ils nous font <em>confiance</em>.</h2></div><p class="lead reveal d1">Exemples d'avis pour la démonstration.</p></div>
+  <div class="quotes">
+    <div class="quote reveal"><div class="stars">★★★★★</div><p>« J'avais très peur du dentiste. Dr. Amrani a tout expliqué, je n'ai rien senti. Enfin un cabinet où l'on se sent en confiance. »</p><div class="who"><span class="av" style="background:#0e9f8e">K</span><div><b>Khadija</b><small>Agadir</small></div></div></div>
+    <div class="quote reveal d1"><div class="stars">★★★★★</div><p>« Mon fils de 6 ans veut y retourner ! Équipe patiente et cabinet très propre. »</p><div class="who"><span class="av" style="background:#ff7a59">M</span><div><b>Mehdi</b><small>Inezgane</small></div></div></div>
+    <div class="quote reveal d2"><div class="stars">★★★★★</div><p>« Urgence un samedi matin, prise en charge en 1 heure. Devis clair et prix honnête. »</p><div class="who"><span class="av" style="background:#3c5666">L</span><div><b>Laura</b><small>Taghazout</small></div></div></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq-grid">
+  <div class="reveal"><span class="eyebrow">FAQ</span><h2>Vos <em>questions</em>.</h2><p class="lead">Une autre question ? Écrivez-nous sur WhatsApp.</p></div>
+  <div class="reveal d1">
+    <details open><summary>Acceptez-vous la mutuelle et la CNSS ?</summary><p>Oui. Nous préparons les documents nécessaires au remboursement.</p></details>
+    <details><summary>Le blanchiment abîme-t-il les dents ?</summary><p>Non, lorsqu'il est réalisé au cabinet avec des produits professionnels et après un bilan.</p></details>
+    <details><summary>À partir de quel âge pour la première visite ?</summary><p>Dès l'apparition des premières dents, et au plus tard vers 3 ans.</p></details>
+    <details><summary>Peut-on payer en plusieurs fois ?</summary><p>Oui, pour les traitements longs (implants, orthodontie), un échéancier est proposé.</p></details>
+  </div>
+</div></section>
+
+<section id="rdv" style="padding-top:0"><div class="wrap">
+  <div class="rdv reveal">
+    <div class="rdv-info">
+      <img src="images/reception.jpg" alt="Salle d'attente du cabinet" loading="lazy">
+      <h3>Horaires du cabinet</h3>
+      <table><tr><td>Lundi – Vendredi</td><td>9h00 – 19h00</td></tr><tr><td>Samedi</td><td>9h00 – 13h00</td></tr><tr><td>Dimanche</td><td>Fermé</td></tr></table>
+      <div class="urgent">🚨 Urgence dentaire ? Appelez le 05 00 00 00 00</div>
+    </div>
+    <div class="rdv-form">
+      <span class="eyebrow">Rendez-vous</span>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem)">Réservez en 1 minute.</h2>
+      <p class="lead">Votre demande arrive directement sur notre WhatsApp. Nous confirmons l'heure rapidement.</p>
+      <form id="rdvForm">
+        <div class="row"><label>Nom complet<input name="name" required placeholder="Votre nom"></label><label>Téléphone<input name="phone" type="tel" required placeholder="06 ..."></label></div>
+        <div class="row"><label>Motif<select name="reason"><option>Contrôle / détartrage</option><option>Douleur / urgence</option><option>Blanchiment</option><option>Implant</option><option>Orthodontie</option><option>Enfant</option></select></label><label>Date souhaitée<input name="date" type="date"></label></div>
+        <label>Message (optionnel)<textarea name="msg" placeholder="Précisez votre besoin…"></textarea></label>
+        <button class="btn btn-teal" type="submit" style="justify-content:center">Envoyer la demande →</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot"><span>© 2026 Cabinet Dentaire Souss Sourire · Agadir</span><span>Images générées par IA pour la démonstration</span></div></footer>
+<div class="demo-note">Site de démonstration — cabinet et praticienne fictifs, coordonnées non réelles</div>
+
+<a class="wa" href="https://wa.me/212600000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+<script>
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const menu=document.getElementById('menu');
+document.getElementById('burger').onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{i.style.opacity=0}));
+document.getElementById('rdvForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const msg=`Bonjour, je souhaite un rendez-vous :\n• Nom : ${f.get('name')}\n• Téléphone : ${f.get('phone')}\n• Motif : ${f.get('reason')}\n• Date souhaitée : ${f.get('date')||'-'}\n• Message : ${f.get('msg')||'-'}`;
+  window.open('https://wa.me/212600000000?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
