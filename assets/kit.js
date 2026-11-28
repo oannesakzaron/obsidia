@@ -58,9 +58,11 @@
       b.setAttribute('aria-pressed', on);
     });
     store.set('obsidia-lang', l);
-    const u = new URL(location.href);
-    u.searchParams.set('lang', l);
-    history.replaceState(null, '', u);
+    try {
+      const u = new URL(location.href);
+      u.searchParams.set('lang', l);
+      history.replaceState(null, '', u);
+    } catch (e) { /* some embeds block URL changes: the page still works */ }
     splitWords();
     document.dispatchEvent(new CustomEvent('langchange', { detail: l }));
   }
