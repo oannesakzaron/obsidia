@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warda — OBSIDIA</title>
+<meta name="description" content="A 3D rose built in code: 34 petals placed 137.5° apart that open as you scroll. Inspired by Kelaat M'Gouna. Real code by OBSIDIA, not AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ob:#0A0A0B;--gr:#141417;--em:#FF6A1A;--am:#FFB366;--iv:#F4EFE8;--as:#8D8A86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ob)}
+body{background:var(--ob);color:var(--iv);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--as);background:linear-gradient(rgba(10,10,11,.85),rgba(10,10,11,0))}
+.hud a{color:var(--iv);text-decoration:none}
+.hud b{color:var(--am);font-weight:500}
+.spacer{height:260vh}
+.hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;color:var(--am);transition:opacity .4s}
+section.info{position:relative;z-index:6;background:var(--ob);border-top:1px solid rgba(244,239,232,.1);padding:90px 24px 70px}
+.info .in{max-width:980px;margin:0 auto}
+.info .k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;color:var(--am)}
+.info h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.04em;line-height:1;margin:16px 0}
+.info h2 i{font-family:'Instrument Serif',serif;font-weight:400;color:var(--am)}
+.info .ar{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;color:var(--am);font-size:1.3rem;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 40px}
+.card{border:1px solid rgba(244,239,232,.12);border-radius:18px;padding:22px;background:var(--gr)}
+.card small{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.24em;color:var(--am)}
+.card p{color:#bdb7af;margin-top:10px;line-height:1.55;font-size:.95rem}
+pre{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:#0e0e11;border:1px solid rgba(255,179,102,.25);border-radius:16px;padding:20px;overflow:auto;color:var(--iv)}
+pre .k{color:#FF8A4C}pre .s{color:var(--am)}pre .c{color:#6f6c69}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:14px;white-space:nowrap;padding:18px 30px;border-radius:999px;border:1.5px solid var(--am);background:rgba(255,106,26,.14);color:var(--iv);text-decoration:none;font-weight:500}
+.cta b{font-family:Syne,sans-serif;color:var(--am);letter-spacing:.12em}
+footer{margin-top:60px;color:var(--as);font-size:.85rem}
+footer a{color:var(--iv)}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+
+.title{position:fixed;left:0;right:0;bottom:12vh;text-align:center;z-index:4;pointer-events:none;transition:opacity .3s}
+.title h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(4rem,17vw,12rem);letter-spacing:-.06em;line-height:.9}
+.title p{font-family:'Instrument Serif',serif;font-style:italic;color:var(--am);font-size:clamp(1.4rem,4.4vw,2.6rem);margin-top:6px}
+.title .ar{font-family:'IBM Plex Sans Arabic',sans-serif;color:var(--em);font-size:1.1rem;margin-top:8px}
+.tb{position:fixed;left:0;top:0;z-index:4;border:2px solid var(--em);width:64px;height:64px;pointer-events:none;opacity:0;transition:opacity .3s}
+.tb span{position:absolute;left:-2px;top:-26px;background:var(--em);color:var(--ob);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:4px 7px;white-space:nowrap}
+.tb em{position:absolute;left:-2px;bottom:-22px;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--am);white-space:nowrap}
+.meter{position:fixed;left:24px;bottom:26px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--as)}
+.meter b{color:var(--am);font-weight:500}
+.hint{left:auto;right:24px;transform:none}
+@media (max-width:760px){.hint{bottom:50px}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="3D rose made of 34 petals that opens as you scroll"></canvas>
+<div class="hud"><a href="../">OBSIDIA</a><span>ROSA <b>DAMASCENA</b></span></div>
+<div class="title" id="title"><h1>WARDA</h1><p>a rose made of code.</p><div class="ar">وردة · قلعة مݣونة</div></div>
+<div class="tb" id="tb"><span id="tbl">P_21</span><em id="tbe"></em></div>
+<div class="meter" id="meter">BLOOM <b>0%</b></div>
+<div class="hint" id="hint">SCROLL TO OPEN ↓</div>
+<div class="spacer"></div>
+<section class="info">
+ <div class="in">
+  <div class="k">HOW IT'S BUILT</div>
+  <h2>Real code. <i>Not AI.</i></h2>
+  <p class="ar">هاد الوردة كود حقيقي، ماشي AI.</p>
+  <div class="grid">
+   <div class="card"><small>01 · 34 PETALS</small><p>Each petal is a curved 3D surface. Its shape is recalculated every frame from a few numbers: length, width, tilt and curl.</p></div>
+   <div class="card"><small>02 · 137.5°</small><p>Petals are placed 137.5° apart, the golden angle. It is the same spiral real roses and sunflowers use.</p></div>
+   <div class="card"><small>03 · YOUR SCROLL</small><p>Scrolling opens the rose from bud to full bloom. Moving your cursor or finger turns it.</p></div>
+  </div>
+<pre><span class="c">// place each petal on the golden spiral</span>
+<span class="k">const</span> GOLDEN = <span class="s">137.5</span> * Math.PI / <span class="s">180</span>;
+petals.<span class="k">forEach</span>((p, i) => {
+  p.rotation.y = i * GOLDEN;
+  p.tilt = <span class="k">lerp</span>(closed, open, bloom);
+});</pre>
+  <p style="margin-top:36px;color:#bdb7af">Want a website at this level?</p>
+  <a class="cta" href="https://www.instagram.com/obsidia.web/" target="_blank" rel="noopener">Send <b>START</b> on Instagram →</a>
+  <footer>Designed and coded by OBSIDIA · <a href="../">See more work</a></footer>
+ </div>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="rose.js"></script>
+</body>
+</html>
