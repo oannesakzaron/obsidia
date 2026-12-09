@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Zitoun — Moroccan café &amp; restaurant</title>
+<meta name="description" content="Moroccan breakfast, slow-cooked tajines, fish from the port and fresh juices. Eat in, take away or delivered.">
+<meta property="og:title" content="Café Zitoun">
+<meta property="og:image" content="images/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<style>
+:root{
+  --cream:#f4ecdf;--cream-2:#ebdfcc;--esp:#1d1310;--esp-2:#2a1c17;--terra:#b9472a;--terra-2:#d4623f;--saffron:#e7a33e;--olive:#5d6a3a;
+  --text:#24180f;--muted:#76675a;--line:rgba(36,24,15,.14);
+  --f-display:Fraunces,Georgia,serif;--f-body:Inter,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --kit-ink:var(--esp);--kit-paper:var(--cream);--kit-accent:var(--terra);--kit-on-accent:#fff;--kit-glow:rgba(231,163,62,.14);
+  --pad:clamp(20px,5vw,72px);--r:22px
+}
+html[lang=ar]{--f-display:Amiri,serif;--f-body:"IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.65 var(--f-body);color:var(--text);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-size:18px;line-height:1.85}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{width:min(1320px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font:500 12px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+html[lang=ar] .kicker{font:600 15px/1.4 var(--f-body)}
+.h2{font:600 clamp(2.4rem,5.4vw,4.8rem)/1 var(--f-display);letter-spacing:-.03em;margin:20px 0 22px;font-variation-settings:"opsz" 144}
+html[lang=ar] .h2{font-weight:700;line-height:1.35}
+.it{font-style:italic;font-weight:400;color:var(--terra)}
+html[lang=ar] .it{font-style:normal;font-weight:700}
+.lead{color:var(--muted);font-size:1.08rem;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;border-radius:999px;font-weight:600;font-size:.98rem;border:0;cursor:pointer;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.btn .arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .arr{transform:translateX(4px)}
+[dir=rtl] .btn .arr{transform:scaleX(-1)}
+[dir=rtl] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}
+.btn-terra{background:var(--terra);color:#fff;box-shadow:0 18px 36px -18px rgba(185,71,42,.9)}
+.btn-terra:hover{background:var(--terra-2)}
+.btn-line{box-shadow:inset 0 0 0 1px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px var(--text)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:100;transition:background .4s,padding .4s,box-shadow .4s;padding:20px 0}
+.nav.solid{background:rgba(244,236,223,.88);backdrop-filter:blur(14px);padding:12px 0;box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:26px}
+.logo{font:600 1.45rem/1 var(--f-display);letter-spacing:-.02em;margin-inline-end:auto;display:flex;align-items:center;gap:12px}
+.logo i{font-style:italic;font-weight:400;color:var(--terra)}
+.logo svg{width:34px;height:34px}
+.menu{display:flex;gap:30px;list-style:none;font-size:.93rem;font-weight:500}
+.menu a{position:relative}
+.menu a::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.live{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--f-mono);letter-spacing:.08em;padding:9px 12px;border-radius:999px;background:rgba(93,106,58,.12);color:var(--olive)}
+html[lang=ar] .live{font:500 13px/1.2 var(--f-body)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:ping 2s infinite}
+.live.closed{background:rgba(185,71,42,.1);color:var(--terra)}
+.live.closed::before{animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(93,106,58,.5)}80%,100%{box-shadow:0 0 0 8px rgba(93,106,58,0)}}
+.nav .btn{padding:12px 20px;font-size:.9rem}
+.burger{all:unset;display:none;cursor:pointer;width:42px;height:42px;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
+
+/* HERO */
+.hero{min-height:100svh;padding:130px 0 60px;display:flex;align-items:center;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+html[lang=ar] .eyebrow{font:500 15px/1.4 var(--f-body)}
+.hero h1{font:600 clamp(3.2rem,8.4vw,8rem)/.92 var(--f-display);letter-spacing:-.045em;margin:26px 0 30px;font-variation-settings:"opsz" 144}
+html[lang=ar] .hero h1{font-weight:700;font-size:clamp(3rem,7.4vw,6.6rem);line-height:1.3}
+.hero h1 .it{color:var(--terra)}
+.hero p{max-width:30em;color:var(--muted);font-size:1.12rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-info{display:flex;gap:34px;flex-wrap:wrap;margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:.92rem;color:var(--muted)}
+.hero-info b{display:block;color:var(--text);font:600 1.05rem/1.4 var(--f-body)}
+.hero-art{position:relative}
+.hero-frame{position:relative;border-radius:240px 240px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--cream-2)}
+.hero-frame img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.seal{position:absolute;inset-inline-start:-46px;bottom:60px;width:150px;height:150px;border-radius:50%;background:var(--esp);color:var(--cream);display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.seal text{font:500 11.5px var(--f-mono);letter-spacing:1px;fill:var(--cream);text-transform:uppercase}
+html[lang=ar] .seal text{font:600 13px "IBM Plex Sans Arabic";letter-spacing:0}
+.seal b{font:italic 400 2.2rem/1 var(--f-display);color:var(--saffron)}
+/* Arabic: a curved line of Arabic is hard to read, so the seal shows two
+   straight lines in the centre and a turning dotted ring instead. */
+.seal .ring,.seal-ar{display:none}
+html[lang=ar] .seal text,html[lang=ar] .seal b{display:none}
+html[lang=ar] .seal .ring{display:block}
+html[lang=ar] .seal-ar{display:block;font:700 1.35rem/1.25 Amiri,serif;text-align:center;color:var(--saffron)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* STRIP */
+.strip{background:var(--esp);color:var(--cream);overflow:hidden;padding:22px 0;transform:rotate(-1.4deg);margin:10px -10px}
+.strip-track{display:flex;width:max-content;animation:mq 36s linear infinite}
+[dir=rtl] .strip-track{animation-name:mqr}
+.strip span{font:400 clamp(1.5rem,2.6vw,2.2rem)/1 var(--f-display);font-style:italic;padding-inline:26px;display:flex;align-items:center;gap:52px;white-space:nowrap}
+html[lang=ar] .strip span{font-style:normal;font-weight:700}
+.strip span::after{content:"✳";font-style:normal;color:var(--saffron);font-size:.8em}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{to{transform:translateX(50%)}}
+
+section{padding:clamp(90px,12vw,160px) 0}
+
+/* STORY */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.frame{border-radius:var(--r);overflow:hidden;position:relative;background:var(--cream-2)}
+.frame img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.story .frame{aspect-ratio:5/6}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:36px 0 40px;border-block:1px solid var(--line)}
+.pillars div{padding:20px 18px 20px 0;font-size:.92rem;color:var(--muted)}
+[dir=rtl] .pillars div{padding:20px 0 20px 18px}
+.pillars div+div{border-inline-start:1px solid var(--line);padding-inline-start:18px}
+.pillars b{display:block;font:600 1.2rem/1.3 var(--f-display);color:var(--text);margin-bottom:4px}
+
+/* SIGNATURE: hover list with floating photo */
+.sig{background:var(--esp);color:var(--cream);position:relative;overflow:hidden}
+.sig .kicker{color:var(--saffron)}
+.sig .it{color:var(--saffron)}
+.sig .lead{color:rgba(244,236,223,.6)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 60px;flex-wrap:wrap;margin-bottom:56px}
+.head .lead{max-width:26em}
+.dishes{list-style:none;border-top:1px solid rgba(244,236,223,.14)}
+.dish{display:grid;grid-template-columns:70px 1fr auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid rgba(244,236,223,.14);cursor:default;position:relative}
+.dish .n{font:500 12px/1 var(--f-mono);letter-spacing:.16em;color:rgba(244,236,223,.4)}
+.dish h3{font:400 clamp(1.8rem,4vw,3.4rem)/1.05 var(--f-display);letter-spacing:-.03em;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .3s}
+html[lang=ar] .dish h3{font-weight:700;line-height:1.4}
+.dish p{color:rgba(244,236,223,.55);font-size:.95rem;margin-top:6px;max-width:34em}
+.dish .price{font:500 1rem/1 var(--f-mono);color:var(--saffron);white-space:nowrap}
+html[lang=ar] .dish .price{font:600 1.05rem/1 var(--f-body)}
+.dish:hover h3{color:var(--saffron);transform:translateX(14px)}
+[dir=rtl] .dish:hover h3{transform:translateX(-14px)}
+.dish .thumb{display:none}
+.float-img{position:fixed;left:0;top:0;width:300px;height:220px;margin:-110px 0 0 -150px;border-radius:18px;overflow:hidden;pointer-events:none;z-index:50;opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.float-img.on{opacity:1;transform:scale(1)}
+.float-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.float-img img.on{opacity:1}
+
+/* MENU TABS */
+.menu-sec{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,7vw,110px);align-items:start}
+.menu-sec .frame{aspect-ratio:4/5;position:sticky;top:110px}
+.tabs{position:relative;display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--cream-2);margin:6px 0 34px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tab{all:unset;flex:0 0 auto;cursor:pointer;position:relative;z-index:1;padding:11px 18px;border-radius:999px;font-weight:500;font-size:.93rem;transition:color .3s}
+.tab.on{color:#fff}
+.tab:focus-visible{outline:2px solid var(--terra)}
+.tab-pill{position:absolute;z-index:0;top:5px;height:calc(100% - 10px);border-radius:999px;background:var(--esp);transition:left .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
+.panel{display:none}
+.panel.on{display:block}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:18px 0;border-bottom:1px dashed var(--line)}
+.item .name{font:600 1.25rem/1.3 var(--f-display)}
+.item .desc{grid-column:1/-1;color:var(--muted);font-size:.94rem;margin-top:-8px}
+.item .dots{border-bottom:1px dotted rgba(36,24,15,.3);transform:translateY(-5px)}
+.item .p{font:500 .95rem/1 var(--f-mono);color:var(--terra)}
+html[lang=ar] .item .p{font:600 1rem/1 var(--f-body)}
+
+/* VISIT + RESERVE */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border-radius:calc(var(--r) + 6px);padding:clamp(28px,4.5vw,56px)}
+.card.dark{background:var(--esp);color:var(--cream)}
+.card.dark .kicker{color:var(--saffron)}
+.card.dark .it{color:var(--saffron)}
+.card.dark .lead{color:rgba(244,236,223,.6)}
+.card.light{background:#fbf6ee;border:1px solid var(--line)}
+.hours{width:100%;border-collapse:collapse;margin:26px 0}
+.hours td{padding:13px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.hours td:last-child{text-align:end;font:500 .92rem/1 var(--f-mono)}
+.hours tr.today td{color:var(--terra);font-weight:600}
+.hours tr.today td:first-child::after{content:attr(data-today);margin-inline-start:10px;font:500 10px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--terra);color:#fff;vertical-align:middle}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:14px;background:var(--cream-2);font-weight:500;transition:background .3s,color .3s}
+.links a:hover{background:var(--esp);color:var(--cream)}
+form{display:grid;gap:16px;margin-top:30px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(244,236,223,.55)}
+html[lang=ar] label{font:500 14px/1.3 var(--f-body)}
+input,select{width:100%;padding:16px 18px;border-radius:14px;border:1px solid rgba(244,236,223,.14);background:rgba(244,236,223,.05);color:var(--cream);font-size:1rem;letter-spacing:0;text-transform:none;outline:none;transition:border-color .25s}
+input:focus,select:focus{border-color:var(--saffron)}
+input::placeholder{color:rgba(244,236,223,.3)}
+select option{color:var(--text)}
+input[type=date],input[type=time]{color-scheme:dark}
+form .btn{justify-content:center;margin-top:6px}
+
+footer{padding:70px 0 90px;font-size:.9rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .burger{display:grid}
+  .menu.open{display:flex;position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;padding:var(--pad);gap:22px;background:var(--cream);font:600 2.2rem/1.2 var(--f-display)}
+  .hero .wrap,.story,.menu-sec,.visit{grid-template-columns:1fr}
+  .hero-art{max-width:520px}
+  .seal{inset-inline-start:auto;inset-inline-end:-10px;bottom:-30px;width:120px;height:120px}
+  .menu-sec .frame{position:relative;top:0;aspect-ratio:16/10}
+  .dish{grid-template-columns:1fr auto;gap:8px 16px}
+  .dish .n{display:none}
+  .dish .thumb{display:block;grid-column:1/-1;border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin-bottom:10px}
+  .dish .thumb img{width:100%;height:100%;object-fit:cover}
+}
+@media (max-width:720px){
+  .nav .btn,.nav .live{display:none}
+  .nav .wrap{gap:12px}
+  .hero{padding-top:110px}
+  .hero h1{letter-spacing:-.03em}
+  .tab{padding:10px 14px}
+  .pillars{grid-template-columns:1fr}
+  .pillars div,.pillars div+div{border-inline-start:0;padding-inline:0;border-bottom:1px solid var(--line)}
+  .pillars div:last-child{border-bottom:0}
+  .row{grid-template-columns:1fr}
+  .lang button{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="preloader" aria-hidden="true"><div class="pre-in"><span>Café Zitoun</span><div class="pre-line"><i></i></div><span>Café · Restaurant</span></div></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor-light" aria-hidden="true"></div>
+<div class="float-img" aria-hidden="true"><img src="images/breakfast.jpg" alt=""><img src="images/tajine.jpg" alt=""><img src="images/fish.jpg" alt=""><img src="images/juice.jpg" alt=""></div>
+
+<nav class="nav" aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Café Zitoun">
+    <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 4c5 6 5 10 0 15-5-5-5-9 0-15z" fill="#5d6a3a"/><path d="M20 19c7-4 12-2 15 3-6 3-11 2-15-3zM20 19c-7-4-12-2-15 3 6 3 11 2 15-3z" fill="#b9472a" opacity=".85"/><path d="M20 19v17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Café <i>Zitoun</i></span>
+  </a>
+  <span class="demo-flag" data-i18n="flag">Concept · demo</span>
+  <ul class="menu">
+    <li><a href="#story" data-i18n="nav.story">Our story</a></li>
+    <li><a href="#signature" data-i18n="nav.sig">Favourites</a></li>
+    <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+    <li><a href="#visit" data-i18n="nav.visit">Visit</a></li>
+  </ul>
+  <span class="live" data-live>…</span>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="ar">ع</button></div>
+  <a href="#visit" class="btn btn-terra" data-magnetic data-i18n="nav.book">Book a table</a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="eyebrow" data-hero data-i18n="hero.k">Café · Restaurant · Since 2009</span>
+    <h1 data-split data-i18n="hero.t">The taste of <span class="it">home</span>, served with a smile.</h1>
+    <p data-hero data-i18n="hero.p">Moroccan breakfast, slow-cooked tajines, fish from the port and juices pressed to order. Eat in, take away or delivered to your door.</p>
+    <div class="hero-cta" data-hero>
+      <a href="#menu" class="btn btn-terra" data-magnetic><span data-i18n="hero.c1">See the menu</span><span class="arr">→</span></a>
+      <a href="#visit" class="btn btn-line" data-i18n="hero.c2">Book a table</a>
+    </div>
+    <div class="hero-info" data-hero>
+      <div><span data-i18n="hero.i1k">Open every day</span><b dir="ltr">7:30 – 23:00</b></div>
+      <div><span data-i18n="hero.i2k">Address</span><b data-i18n="hero.i2v">8 Rue des Oliviers</b></div>
+      <div><span data-i18n="hero.i3k">Order</span><b data-i18n="hero.i3v">WhatsApp &amp; delivery</b></div>
+    </div>
+  </div>
+  <div class="hero-art" data-hero>
+    <div class="hero-frame" data-parallax="6"><img src="images/hero.jpg" alt="" data-i18n-attr="alt:hero.alt" fetchpriority="high"></div>
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 150 150"><circle class="ring" cx="75" cy="75" r="66" fill="none" stroke="#e7a33e" stroke-width="1" stroke-dasharray="2 6"/><defs><path id="circ" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/></defs><text style="direction:ltr;unicode-bidi:plaintext"><textPath href="#circ" textLength="346" lengthAdjust="spacing" data-i18n="seal">homemade · every day · homemade · every day ·</textPath></text></svg>
+      <b>✳</b><span class="seal-ar">صُنع<br>في البيت</span>
+    </div>
+  </div>
+</div></header>
+
+<div class="strip" aria-hidden="true"><div class="strip-track">
+  <span data-i18n="s1">Msemen &amp; amlou</span><span data-i18n="s2">Lemon chicken tajine</span><span data-i18n="s3">Fish from the port</span><span data-i18n="s4">Mint tea</span><span data-i18n="s5">Fresh orange juice</span><span data-i18n="s6">Friday couscous</span>
+  <span data-i18n="s1">Msemen &amp; amlou</span><span data-i18n="s2">Lemon chicken tajine</span><span data-i18n="s3">Fish from the port</span><span data-i18n="s4">Mint tea</span><span data-i18n="s5">Fresh orange juice</span><span data-i18n="s6">Friday couscous</span>
+</div></div>
+
+<section id="story"><div class="wrap story">
+  <figure class="frame" data-clip data-parallax="8"><img src="images/interior.jpg" alt="" data-i18n-attr="alt:story.alt" loading="lazy"></figure>
+  <div>
+    <span class="kicker" data-reveal data-i18n="story.k">Our story</span>
+    <h2 class="h2" data-split data-i18n="story.t">A <span class="it">family</span> kitchen in the heart of the city.</h2>
+    <p class="lead" data-reveal data-i18n="story.p">Our recipes come from our grandmothers. Argan oil from the region, fish bought every morning at the port, bread baked here: everything is homemade.</p>
+    <div class="pillars" data-reveal>
+      <div><b data-i18n="pl1.b">Homemade</b><span data-i18n="pl1.s">bread, pastries and sauces</span></div>
+      <div><b data-i18n="pl2.b">From the port</b><span data-i18n="pl2.s">fish bought each morning</span></div>
+      <div><b data-i18n="pl3.b">From the region</b><span data-i18n="pl3.s">argan oil and amlou</span></div>
+    </div>
+    <a href="#menu" class="btn btn-line" data-reveal><span data-i18n="story.cta">Discover the menu</span><span class="arr">→</span></a>
+  </div>
+</div></section>
+
+<section class="sig" id="signature"><div class="wrap">
+  <div class="head">
+    <div><span class="kicker" data-reveal data-i18n="sig.k">Favourites</span><h2 class="h2" data-split data-i18n="sig.t">What people come <span class="it">back for</span>.</h2></div>
+    <p class="lead" data-reveal data-i18n="sig.p">Four reasons to come back, from 7:30 in the morning until dinner.</p>
+  </div>
+  <ul class="dishes">
+    <li class="dish" data-img="0" data-reveal><span class="n">01</span><figure class="thumb"><img src="images/breakfast.jpg" alt="" loading="lazy"></figure><div><h3 data-i18n="d1.t">Zitoun breakfast</h3><p data-i18n="d1.p">Msemen, baghrir, amlou, argan oil, olives and tea.</p></div><span class="price" data-i18n="d1.pr">45 MAD</span></li>
+    <li class="dish" data-img="1" data-reveal><span class="n">02</span><figure class="thumb"><img src="images/tajine.jpg" alt="" loading="lazy"></figure><div><h3 data-i18n="d2.t">Lemon tajine</h3><p data-i18n="d2.p">Free-range chicken, preserved lemon and olives, slow-cooked for two hours.</p></div><span class="price" data-i18n="d2.pr">70 MAD</span></li>
+    <li class="dish" data-img="2" data-reveal><span class="n">03</span><figure class="thumb"><img src="images/fish.jpg" alt="" loading="lazy"></figure><div><h3 data-i18n="d3.t">Fish from the port</h3><p data-i18n="d3.p">Catch of the day, grilled, with chermoula and seasonal vegetables.</p></div><span class="price" data-i18n="d3.pr">85 MAD</span></li>
+    <li class="dish" data-img="3" data-reveal><span class="n">04</span><figure class="thumb"><img src="images/juice.jpg" alt="" loading="lazy"></figure><div><h3 data-i18n="d4.t">Fresh juices</h3><p data-i18n="d4.p">Orange, avocado-almond, mixed: pressed to order.</p></div><span class="price" data-i18n="d4.pr">from 18 MAD</span></li>
+  </ul>
+</div></section>
+
+<section id="menu"><div class="wrap menu-sec">
+  <figure class="frame" data-parallax="6"><img src="images/pastries.jpg" alt="" data-i18n-attr="alt:menu.alt" loading="lazy"></figure>
+  <div>
+    <span class="kicker" data-reveal data-i18n="menu.k">The menu</span>
+    <h2 class="h2" data-split data-i18n="menu.t">Simple, <span class="it">generous</span>, local.</h2>
+    <div class="tabs" role="tablist" data-reveal>
+      <span class="tab-pill" aria-hidden="true"></span>
+      <button class="tab on" role="tab" data-tab="morning" data-i18n="tab1">Morning</button>
+      <button class="tab" role="tab" data-tab="mains" data-i18n="tab2">Mains</button>
+      <button class="tab" role="tab" data-tab="drinks" data-i18n="tab3">Drinks</button>
+      <button class="tab" role="tab" data-tab="sweets" data-i18n="tab4">Sweets</button>
+    </div>
+    <div class="panel on" id="morning" role="tabpanel">
+      <div class="item"><span class="name" data-i18n="m1">Zitoun breakfast</span><span class="dots"></span><span class="p" data-i18n="d1.pr">45 MAD</span><span class="desc" data-i18n="m1d">Msemen, baghrir, amlou, argan oil, tea</span></div>
+      <div class="item"><span class="name" data-i18n="m2">Berber omelette</span><span class="dots"></span><span class="p" data-i18n="m2p">35 MAD</span><span class="desc" data-i18n="m2d">Tomatoes, onions, spices, homemade bread</span></div>
+      <div class="item"><span class="name" data-i18n="m3">Bissara</span><span class="dots"></span><span class="p" data-i18n="m3p">20 MAD</span><span class="desc" data-i18n="m3d">Fava bean soup, olive oil, cumin</span></div>
+    </div>
+    <div class="panel" id="mains" role="tabpanel">
+      <div class="item"><span class="name" data-i18n="m4">Lemon chicken tajine</span><span class="dots"></span><span class="p" data-i18n="d2.pr">70 MAD</span><span class="desc" data-i18n="m4d">Olives, preserved lemon, homemade fries</span></div>
+      <div class="item"><span class="name" data-i18n="m5">Kefta tajine with eggs</span><span class="dots"></span><span class="p" data-i18n="m5p">60 MAD</span><span class="desc" data-i18n="m5d">Spiced meatballs, tomato sauce</span></div>
+      <div class="item"><span class="name" data-i18n="d3.t">Fish from the port</span><span class="dots"></span><span class="p" data-i18n="d3.pr">85 MAD</span><span class="desc" data-i18n="m6d">Catch of the day, chermoula</span></div>
+      <div class="item"><span class="name" data-i18n="m7">Friday couscous</span><span class="dots"></span><span class="p" data-i18n="m7p">75 MAD</span><span class="desc" data-i18n="m7d">Seven vegetables, meat</span></div>
+    </div>
+    <div class="panel" id="drinks" role="tabpanel">
+      <div class="item"><span class="name" data-i18n="m8">Mint tea</span><span class="dots"></span><span class="p" data-i18n="m8p">20 MAD</span><span class="desc" data-i18n="m8d">Teapot for two</span></div>
+      <div class="item"><span class="name" data-i18n="m9">Fresh orange juice</span><span class="dots"></span><span class="p" data-i18n="m9p">18 MAD</span><span class="desc" data-i18n="m9d">Local oranges</span></div>
+      <div class="item"><span class="name" data-i18n="m10">Avocado-almond</span><span class="dots"></span><span class="p" data-i18n="m10p">28 MAD</span><span class="desc" data-i18n="m10d">Avocado, milk, almonds, dates</span></div>
+      <div class="item"><span class="name" data-i18n="m11">Nous-nous coffee</span><span class="dots"></span><span class="p" data-i18n="m11p">14 MAD</span><span class="desc" data-i18n="m11d">Half coffee, half milk</span></div>
+    </div>
+    <div class="panel" id="sweets" role="tabpanel">
+      <div class="item"><span class="name" data-i18n="m12">Moroccan pastries</span><span class="dots"></span><span class="p" data-i18n="m12p">35 MAD</span><span class="desc" data-i18n="m12d">Gazelle horns, chebakia, ghriba</span></div>
+      <div class="item"><span class="name" data-i18n="m13">Msemen with honey</span><span class="dots"></span><span class="p" data-i18n="m13p">22 MAD</span><span class="desc" data-i18n="m13d">Thyme honey, almonds</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="card light" data-reveal>
+    <span class="kicker" data-i18n="visit.k">Visit us</span>
+    <h2 class="h2" data-split data-i18n="visit.t">Come and <span class="it">see us</span>.</h2>
+    <table class="hours" id="hours">
+      <tr data-d="1"><td data-i18n="day1">Monday</td><td dir="ltr">7:30 – 23:00</td></tr>
+      <tr data-d="2"><td data-i18n="day2">Tuesday</td><td dir="ltr">7:30 – 23:00</td></tr>
+      <tr data-d="3"><td data-i18n="day3">Wednesday</td><td dir="ltr">7:30 – 23:00</td></tr>
+      <tr data-d="4"><td data-i18n="day4">Thursday</td><td dir="ltr">7:30 – 23:00</td></tr>
+      <tr data-d="5"><td data-i18n="day5">Friday</td><td dir="ltr">7:30 – 23:30</td></tr>
+      <tr data-d="6"><td data-i18n="day6">Saturday</td><td dir="ltr">7:30 – 23:30</td></tr>
+      <tr data-d="0"><td data-i18n="day0">Sunday</td><td dir="ltr">8:00 – 23:00</td></tr>
+    </table>
+    <div class="links">
+      <a href="https://wa.me/212600000000" data-wa-link="wa.order"><span data-i18n="l1">Order for delivery</span><span class="arr">→</span></a>
+      <a href="https://maps.google.com/?q=Cafe+Zitoun" target="_blank" rel="noopener"><span data-i18n="l2">Directions on Google Maps</span><span class="arr">→</span></a>
+    </div>
+  </div>
+  <div class="card dark" data-reveal>
+    <span class="kicker" data-i18n="res.k">Reservation</span>
+    <h2 class="h2" data-split data-i18n="res.t">Book a <span class="it">table</span>.</h2>
+    <p class="lead" data-i18n="res.p">Your request opens in WhatsApp, ready to send. We confirm your table quickly.</p>
+    <form data-wa="wa.book">
+      <div class="row">
+        <label><span data-i18n="fm.name">Name</span><input name="name" required data-i18n-attr="placeholder:fm.name.ph"></label>
+        <label><span data-i18n="fm.people">Guests</span><input name="people" type="number" min="1" max="30" value="2"></label>
+      </div>
+      <div class="row">
+        <label><span data-i18n="fm.date">Date</span><input name="date" type="date" required></label>
+        <label><span data-i18n="fm.time">Time</span><input name="time" type="time" value="20:00"></label>
+      </div>
+      <label><span data-i18n="fm.where">Seating</span><select name="where"><option data-i18n="fm.w1">Terrace</option><option data-i18n="fm.w2">Inside</option><option data-i18n="fm.w3">No preference</option></select></label>
+      <button class="btn btn-terra" type="submit" data-magnetic><span data-i18n="fm.send">Send on WhatsApp</span><span class="arr">→</span></button>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <span>© 2026 Café Zitoun</span>
+  <span data-i18n="foot.demo">Concept site for a fictional business. Contact details are not real. Images are AI-generated.</span>
+  <span><span data-i18n="foot.by">Design &amp; code</span> · <a href="../">OBSIDIA</a></span>
+</div></footer>
+<a class="wa" href="https://wa.me/212600000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+<script src="i18n.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/kit.js"></script>
+<script>
+/* Live "open now" badge and today's row, using local time. */
+function hoursState(){
+  const parts=new Intl.DateTimeFormat('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  const g=k=>parts.find(p=>p.type===k).value;
+  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday'));
+  const h=+g('hour')+(+g('minute'))/60;
+  const open=d===0?h>=8&&h<23:(d===5||d===6)?h>=7.5&&h<23.5:h>=7.5&&h<23;
+  document.querySelectorAll('#hours tr').forEach(r=>r.classList.toggle('today',+r.dataset.d===d));
+  const td=document.querySelector('#hours tr.today td');if(td)td.dataset.today=KIT.t('today');
+  document.querySelectorAll('[data-live]').forEach(b=>{b.textContent=KIT.t(open?'open':'closed');b.classList.toggle('closed',!open)});
+}
+hoursState();setInterval(hoursState,60000);
+document.addEventListener('langchange',hoursState);
+
+/* Delivery link carries a pre-written message in the current language. */
+function waLinks(){document.querySelectorAll('[data-wa-link]').forEach(a=>a.href='https://wa.me/'+SITE.wa+'?text='+encodeURIComponent(KIT.t(a.dataset.waLink)))}
+waLinks();document.addEventListener('langchange',waLinks);
+
+/* Menu tabs with a sliding pill. */
+const pill=document.querySelector('.tab-pill');
+function movePill(){const on=document.querySelector('.tab.on');pill.style.left=on.offsetLeft+'px';pill.style.width=on.offsetWidth+'px'}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===t.dataset.tab));
+  movePill();
+  if(window.gsap)gsap.from('#'+t.dataset.tab+' .item',{y:16,opacity:0,duration:.6,ease:'expo.out',stagger:.05});
+}));
+movePill();addEventListener('resize',movePill);document.addEventListener('langchange',()=>requestAnimationFrame(movePill));
+document.fonts&&document.fonts.ready.then(movePill);
+
+/* Signature dishes: a photo follows the pointer and changes with the row. */
+(function(){
+  const box=document.querySelector('.float-img');
+  if(!matchMedia('(pointer:fine) and (min-width:1001px)').matches||!window.gsap)return;
+  const imgs=box.querySelectorAll('img');
+  const xTo=gsap.quickTo(box,'x',{duration:.55,ease:'power3'}),yTo=gsap.quickTo(box,'y',{duration:.55,ease:'power3'});
+  const list=document.querySelector('.dishes');
+  list.addEventListener('pointermove',e=>{xTo(e.clientX);yTo(e.clientY)});
+  list.addEventListener('pointerleave',()=>box.classList.remove('on'));
+  document.querySelectorAll('.dish').forEach(d=>d.addEventListener('pointerenter',()=>{
+    box.classList.add('on');imgs.forEach((im,i)=>im.classList.toggle('on',i==d.dataset.img));
+  }));
+})();
+</script>
+</body>
+</html>

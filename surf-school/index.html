@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swell Surf Lab — Surf school for every level</title>
+<meta name="description" content="Surf lessons for every level. Boards, wetsuits, transport and video coaching included. Book on WhatsApp.">
+<meta property="og:title" content="Swell Surf Lab">
+<meta property="og:image" content="images/hero.jpg">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="fr" href="?lang=fr">
+<link rel="alternate" hreflang="ar" href="?lang=ar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Kufi+Arabic:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<style>
+:root{
+  --ink:#06151b;--ink-2:#0c2530;--sea:#0f5f73;--sea-2:#2a8ea3;--foam:#eef3ef;--sand:#ebe2d3;--sun:#ff8a3d;--sun-2:#ffc58f;
+  --text:#0b1c22;--muted:#5b6f75;--line:rgba(11,28,34,.12);
+  --f-display:"Bricolage Grotesque",system-ui,sans-serif;--f-accent:"Instrument Serif",serif;--f-body:Inter,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --kit-ink:var(--ink);--kit-paper:var(--foam);--kit-accent:var(--sun);--kit-on-accent:#1a0d02;--kit-glow:rgba(255,170,100,.15);
+  --pad:clamp(20px,5vw,72px);--r:26px
+}
+html[lang=ar]{--f-display:"Noto Kufi Arabic",sans-serif;--f-accent:"Noto Kufi Arabic",sans-serif;--f-body:"IBM Plex Sans Arabic",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.65 var(--f-body);color:var(--text);background:var(--foam);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang=ar] body{font-size:18px;line-height:1.85}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{width:min(1320px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font:500 12px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--sea)}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor}
+html[lang=ar] .kicker{font:600 14px/1.4 var(--f-body)}
+.h2{font:700 clamp(2.3rem,5.4vw,4.6rem)/1 var(--f-display);letter-spacing:-.035em;margin:20px 0 22px}
+html[lang=ar] .h2{line-height:1.35;font-weight:800}
+.acc{font-family:var(--f-accent);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--sea)}
+html[lang=ar] .acc{font-style:normal;font-weight:800}
+.lead{color:var(--muted);font-size:1.08rem;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;border-radius:999px;font-weight:600;font-size:.98rem;border:0;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s;white-space:nowrap}
+.btn .arr{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .arr{transform:translateX(4px)}
+[dir=rtl] .btn .arr{transform:scaleX(-1)}
+[dir=rtl] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}
+.btn-sun{background:var(--sun);color:#1a0d02;box-shadow:0 18px 40px -16px rgba(255,138,61,.8)}
+.btn-sun:hover{background:#ff9a55}
+.btn-line{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.btn-line:hover{box-shadow:inset 0 0 0 1px #fff;background:rgba(255,255,255,.08)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--sea)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:100;color:#fff;transition:background .4s,color .4s,padding .4s,box-shadow .4s;padding:22px 0}
+.nav.solid{background:rgba(238,243,239,.86);backdrop-filter:blur(16px) saturate(1.4);color:var(--text);padding:12px 0;box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font:800 1.05rem/1 var(--f-display);letter-spacing:-.01em;margin-inline-end:auto}
+.logo svg{width:36px;height:36px}
+.logo small{display:block;font:500 10px/1 var(--f-mono);letter-spacing:.2em;opacity:.6;margin-top:5px}
+.menu{display:flex;gap:30px;list-style:none;font-size:.93rem;font-weight:500}
+.menu a{position:relative;opacity:.85;transition:opacity .25s}
+.menu a::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.menu a:hover{opacity:1}.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:12px 20px;font-size:.9rem}
+.burger{all:unset;display:none;cursor:pointer;width:42px;height:42px;place-items:center;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor}
+.burger span{display:block;width:16px;height:1.5px;background:currentColor;box-shadow:0 5px 0 currentColor,0 -5px 0 currentColor}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;color:#fff;background:var(--ink);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-media{position:absolute;inset:-8% 0 0;overflow:hidden}
+.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,21,27,.65) 0%,rgba(6,21,27,.1) 35%,rgba(6,21,27,.35) 62%,rgba(6,21,27,.96) 100%)}
+.swell{position:absolute;inset:auto 0 0;height:62%;z-index:2;width:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:3;padding-top:150px;padding-bottom:36px;width:100%}
+.coord{font:500 12px/1 var(--f-mono);letter-spacing:.22em;color:#ffd2a8;display:flex;gap:18px;text-shadow:0 1px 12px rgba(0,0,0,.4);flex-wrap:wrap;text-transform:uppercase}
+html[lang=ar] .coord{font:500 14px/1.4 var(--f-body)}
+.hero h1{font:800 clamp(3.1rem,10.5vw,9.6rem)/.92 var(--f-display);letter-spacing:-.035em;margin:26px 0 30px;max-width:11ch}
+html[lang=ar] .hero h1{font-size:clamp(2.6rem,8vw,6.8rem);line-height:1.3;max-width:13ch}
+.hero h1 .acc{color:var(--sun-2)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.hero p{max-width:30em;color:rgba(255,255,255,.82);font-size:clamp(1.02rem,1.4vw,1.2rem);font-weight:300}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:0;border-top:1px solid rgba(255,255,255,.18);margin-top:56px}
+.facts div{padding:20px 28px 0 0;font-size:.9rem;color:rgba(255,255,255,.7)}
+[dir=rtl] .facts div{padding:20px 0 0 28px}
+.facts b{display:block;font:700 1.5rem/1.1 var(--f-display);color:#fff;letter-spacing:-.02em;margin-bottom:4px}
+.scroll-cue{display:flex;align-items:center;gap:12px;font:500 11px/1 var(--f-mono);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.scroll-cue i{width:1px;height:46px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;inset:0;background:var(--sun);animation:cue 2.2s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* MARQUEE */
+.marquee{background:var(--ink);color:var(--foam);overflow:hidden;padding:26px 0;border-top:1px solid rgba(255,255,255,.08)}
+.marquee-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+[dir=rtl] .marquee-track{animation-name:mqr}
+.marquee span{font:700 clamp(1.6rem,3vw,2.6rem)/1 var(--f-display);letter-spacing:-.02em;padding-inline:28px;display:flex;align-items:center;gap:56px;white-space:nowrap}
+.marquee span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--sun)}
+.marquee span:nth-child(even){font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:var(--sun-2)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes mqr{to{transform:translateX(50%)}}
+
+section{padding:clamp(90px,12vw,160px) 0}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.frame{border-radius:var(--r);overflow:hidden;position:relative;background:#cbd8d4}
+.frame img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.about .frame{aspect-ratio:4/5}
+.tag-float{position:absolute;inset-inline-start:22px;bottom:22px;background:rgba(6,21,27,.72);backdrop-filter:blur(10px);color:#fff;border-radius:16px;padding:14px 18px;font:500 12px/1.5 var(--f-mono);letter-spacing:.08em}
+.tag-float b{display:block;font:700 1rem/1.3 var(--f-display);letter-spacing:0;margin-top:2px}
+html[lang=ar] .tag-float{font:500 13px/1.6 var(--f-body)}
+.checks{list-style:none;margin:34px 0 40px;display:grid;gap:0;border-top:1px solid var(--line)}
+.checks li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);color:#243a41}
+.checks li b{font:500 12px/1.9 var(--f-mono);color:var(--sea);letter-spacing:.1em}
+
+/* COURSES: horizontal pin on desktop */
+.courses{background:var(--ink);color:var(--foam);padding:0;overflow:hidden}
+.h-wrap{min-height:100vh;display:flex;align-items:center}
+.h-track{display:flex;gap:28px;padding-inline:var(--pad);will-change:transform}
+.h-intro{flex:0 0 min(460px,80vw);display:flex;flex-direction:column;justify-content:center;padding-block:120px}
+.h-intro .kicker{color:var(--sun-2)}
+.h-intro .acc{color:var(--sun-2)}
+.h-intro .lead{color:rgba(238,243,239,.65)}
+.course{flex:0 0 min(440px,82vw);background:var(--ink-2);border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column}
+.course .frame{aspect-ratio:5/4;border-radius:0;background:#0f2f3b}
+.course .body{padding:28px 28px 30px;display:flex;flex-direction:column;flex:1}
+.course .num{font:500 12px/1 var(--f-mono);letter-spacing:.2em;color:var(--sun-2);display:flex;justify-content:space-between}
+.course h3{font:700 1.9rem/1.1 var(--f-display);letter-spacing:-.03em;margin:16px 0 12px}
+html[lang=ar] .course h3{line-height:1.5}
+.course p{color:rgba(238,243,239,.66);font-size:.98rem;flex:1}
+.course .meta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.chip{font:500 12px/1 var(--f-mono);letter-spacing:.06em;padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--foam)}
+html[lang=ar] .chip{font:500 13px/1.2 var(--f-body)}
+.h-end{flex:0 0 40px}
+html[lang=ar] .course .num span:last-child{font:500 14px/1 var(--f-body)}
+
+/* PRICES */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px 60px;flex-wrap:wrap;margin-bottom:64px}
+.head .lead{max-width:26em}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan{position:relative;border-radius:var(--r);padding:34px 32px 32px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s}
+.plan:hover{border-color:rgba(15,95,115,.35)}
+.plan .idx{font:500 12px/1 var(--f-mono);letter-spacing:.2em;color:var(--muted)}
+.plan h3{font:700 1.35rem/1.3 var(--f-display);margin:18px 0 26px}
+.amount{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.amount b{font:800 clamp(3.4rem,5vw,4.6rem)/1 var(--f-display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--text)}
+.amount span{color:var(--muted);font-size:.95rem}
+.plan ul{list-style:none;margin:24px 0 32px;display:grid;gap:12px;flex:1}
+.plan li{display:flex;gap:12px;color:#2c434a;font-size:.97rem}
+.plan li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--sea);margin-top:.72em}
+.plan .btn{justify-content:center}
+.plan.pop{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan.pop .amount b{-webkit-text-stroke:0;color:var(--sun)}
+.plan.pop .amount span,.plan.pop .idx{color:rgba(255,255,255,.55)}
+.plan.pop li{color:rgba(255,255,255,.8)}
+.plan.pop li::before{background:var(--sun)}
+.pop-badge{position:absolute;inset-inline-end:24px;top:28px;font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;padding:8px 11px;border-radius:999px;background:var(--sun);color:#1a0d02}
+html[lang=ar] .pop-badge{font:600 12px/1.2 var(--f-body)}
+.note{margin-top:22px;font:400 12px/1.6 var(--f-mono);color:var(--muted);letter-spacing:.04em}
+html[lang=ar] .note{font:400 14px/1.6 var(--f-body)}
+
+/* DAY TIMELINE */
+.day{background:var(--sand)}
+.day-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:start}
+.day-sticky{position:sticky;top:120px}
+.tl{position:relative;list-style:none;padding-inline-start:38px}
+.tl::before,.tl-fill{content:"";position:absolute;inset-inline-start:7px;top:10px;bottom:10px;width:1px;background:rgba(11,28,34,.16)}
+.tl-fill{background:var(--sea);transform-origin:top;transform:scaleY(0)}
+.tl li{position:relative;padding:0 0 44px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;inset-inline-start:-38px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--sand);box-shadow:inset 0 0 0 1.5px var(--sea)}
+.tl time{font:500 13px/1 var(--f-mono);letter-spacing:.14em;color:var(--sea)}
+.tl h3{font:700 1.5rem/1.25 var(--f-display);letter-spacing:-.02em;margin:10px 0 8px}
+.tl p{color:#4c5f64;max-width:32em}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.gallery .frame{height:clamp(220px,26vw,380px)}
+.gallery .frame:nth-child(1){grid-column:span 7}
+.gallery .frame:nth-child(2){grid-column:span 5}
+.gallery .frame:nth-child(3){grid-column:span 4}
+.gallery .frame:nth-child(4){grid-column:span 4}
+.gallery .frame:nth-child(5){grid-column:span 4}
+.gallery figcaption{position:absolute;inset-inline-start:16px;bottom:14px;color:#fff;font:500 11px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+html[lang=ar] .gallery figcaption{font:500 13px/1 var(--f-body)}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,110px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font:600 1.15rem/1.4 var(--f-display);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:0 0 34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);position:relative;transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--text);transform:translate(-50%,-50%)}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i{transform:rotate(135deg);background:var(--sun)}
+details p{color:var(--muted);padding:0 0 26px;max-width:40em}
+
+/* BOOKING */
+.book{background:var(--ink);color:var(--foam);border-radius:calc(var(--r) + 8px);padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(42,142,163,.35),transparent);inset-inline-end:-220px;top:-260px}
+.book>*{position:relative}
+.book .kicker{color:var(--sun-2)}
+.book .acc{color:var(--sun-2)}
+.book .lead{color:rgba(238,243,239,.65)}
+.info{list-style:none;margin:34px 0 0;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.1)}
+.info li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.96rem}
+.info li span:first-child{font:500 12px/1.9 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(238,243,239,.5)}
+html[lang=ar] .info li span:first-child{font:500 14px/1.7 var(--f-body)}
+form{display:grid;gap:16px;align-content:start}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:8px;font:500 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(238,243,239,.55)}
+html[lang=ar] label{font:500 14px/1.3 var(--f-body)}
+input,select{width:100%;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;font-size:1rem;letter-spacing:0;text-transform:none;outline:none;transition:border-color .25s,background .25s}
+input:focus,select:focus{border-color:var(--sun);background:rgba(255,255,255,.07)}
+input::placeholder{color:rgba(255,255,255,.3)}
+select option{color:var(--text)}
+input[type=date]{color-scheme:dark}
+form .btn{justify-content:center;margin-top:8px}
+
+footer{padding:70px 0 90px;font-size:.9rem;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:30px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .burger{display:grid}
+  .menu.open{display:flex;position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;padding:var(--pad);gap:22px;background:var(--ink);color:#fff;font:700 2rem/1.2 var(--f-display)}
+  body.menu-open .nav{color:#fff;background:transparent;box-shadow:none}
+  .about,.faq,.book,.day-grid{grid-template-columns:1fr}
+  .day-sticky{position:static}
+  .prices{grid-template-columns:1fr}
+  .h-wrap{min-height:0;display:block;padding:100px 0}
+  .h-track{flex-direction:column;transform:none!important}
+  .h-intro{padding:0 0 20px;flex-basis:auto}
+  .course{flex-basis:auto}
+  .h-end{display:none}
+}
+@media (max-width:720px){
+  .nav .btn{display:none}
+  .nav .wrap{gap:12px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:last-child{grid-column:span 2}
+  .scroll-cue{display:none}
+  .row{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery .frame{grid-column:span 1!important;height:180px}
+  .gallery .frame:first-child{grid-column:span 2!important;height:240px}
+  .lang button{padding:7px 8px}
+}
+</style>
+</head>
+<body>
+<div class="preloader" aria-hidden="true"><div class="pre-in"><span>Swell Surf Lab</span><div class="pre-line"><i></i></div><span>Est. 2016</span></div></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor-light" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Swell Surf Lab">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/><path d="M5 23c3.5-5 7.5-5 11 0s7.5 5 11 0 6-4 8-3" stroke="#ff8a3d" stroke-width="2.2" stroke-linecap="round"/><path d="M9 16c3-3.5 6-3.5 9 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Surf Lab<small>SWELL</small></span>
+    </a>
+    <span class="demo-flag" data-i18n="flag">Concept · demo</span>
+    <ul class="menu">
+      <li><a href="#school" data-i18n="nav.school">School</a></li>
+      <li><a href="#courses" data-i18n="nav.courses">Courses</a></li>
+      <li><a href="#prices" data-i18n="nav.prices">Prices</a></li>
+      <li><a href="#day" data-i18n="nav.day">Your day</a></li>
+      <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+    </ul>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="ar">ع</button></div>
+    <a href="#book" class="btn btn-sun" data-magnetic><span data-i18n="nav.book">Book a lesson</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-media"><img src="images/hero.jpg" alt="" data-i18n-attr="alt:hero.alt" fetchpriority="high"></div>
+  <canvas class="swell" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="coord" data-hero><span data-i18n="hero.kicker">Surf school · All levels</span><span dir="ltr">Est. 2016</span></div>
+    <h1 data-split data-i18n="hero.title">Surf Africa's <span class="acc">sunniest</span> coast.</h1>
+    <div class="hero-row">
+      <div data-hero>
+        <p data-i18n="hero.sub">Surf lessons for every level with local certified coaches. Board, wetsuit, transport and video coaching included.</p>
+        <div class="hero-cta">
+          <a href="#book" class="btn btn-sun" data-magnetic><span data-i18n="hero.cta1">Book my lesson</span><span class="arr">→</span></a>
+          <a href="#courses" class="btn btn-line" data-i18n="hero.cta2">See the courses</a>
+        </div>
+      </div>
+      <div class="scroll-cue" data-hero><i></i><span data-i18n="hero.scroll">Scroll</span></div>
+    </div>
+    <div class="facts" data-hero>
+      <div><b data-i18n="f1.b">300+</b><span data-i18n="f1.s">sunny days a year in the region</span></div>
+      <div><b data-i18n="f2.b">6 max</b><span data-i18n="f2.s">students per coach</span></div>
+      <div><b data-i18n="f3.b">All-in</b><span data-i18n="f3.s">board, wetsuit &amp; pick-up</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Anchor Point</span><span>Killer Point</span><span>Hash Point</span><span>Panoramas</span><span>Banana Beach</span><span>Devil's Rock</span>
+  <span>Anchor Point</span><span>Killer Point</span><span>Hash Point</span><span>Panoramas</span><span>Banana Beach</span><span>Devil's Rock</span>
+</div></div>
+
+<section id="school">
+  <div class="wrap about">
+    <figure class="frame" data-clip data-parallax="8">
+      <img src="images/about.jpg" alt="" data-i18n-attr="alt:about.alt" loading="lazy">
+      <figcaption class="tag-float"><span data-i18n="about.tagk">Meeting point</span><b data-i18n="about.tagv">Main beach, 8:30</b></figcaption>
+    </figure>
+    <div>
+      <span class="kicker" data-reveal data-i18n="about.k">The school</span>
+      <h2 class="h2" data-split data-i18n="about.t">Surfing, the <span class="acc">local</span> way.</h2>
+      <p class="lead" data-reveal data-i18n="about.p">Our coaches grew up by this ocean. They know every spot, every tide and every swell, so we pick the right wave on the right day for you to progress fast and safely.</p>
+      <ul class="checks" data-reveal>
+        <li><b>01</b><span data-i18n="about.c1">Certified coaches who speak English, French and Arabic</span></li>
+        <li><b>02</b><span data-i18n="about.c2">Recent boards and wetsuits matched to your level</span></li>
+        <li><b>03</b><span data-i18n="about.c3">Free pick-up from nearby hotels</span></li>
+        <li><b>04</b><span data-i18n="about.c4">Photos and video analysis of every session</span></li>
+      </ul>
+      <a href="#courses" class="btn btn-ink" data-reveal data-magnetic><span data-i18n="about.cta">See our courses</span><span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <div class="h-wrap">
+    <div class="h-track">
+      <div class="h-intro">
+        <span class="kicker" data-i18n="courses.k">Courses</span>
+        <h2 class="h2" data-split data-i18n="courses.t">A course for <span class="acc">every wave</span>.</h2>
+        <p class="lead" data-i18n="courses.p">Small groups, clear progress, and a coach who stays in the water with you.</p>
+      </div>
+      <article class="course" data-tilt>
+        <figure class="frame"><img src="images/course-beginner.jpg" alt="" data-i18n-attr="alt:c1.alt" loading="lazy"></figure>
+        <div class="body"><span class="num"><span dir="ltr">01 / 03</span><span data-i18n="c1.lvl">Beginner</span></span><h3 data-i18n="c1.t">First steps</h3><p data-i18n="c1.p">Safety, position on the board and your first take-offs in the white water. Most people stand up in the first session.</p><div class="meta"><span class="chip" data-i18n="c1.m1">2 h</span><span class="chip" data-i18n="c1.m2">6 people max</span></div></div>
+      </article>
+      <article class="course" data-tilt>
+        <figure class="frame"><img src="images/course-intermediate.jpg" alt="" data-i18n-attr="alt:c2.alt" loading="lazy"></figure>
+        <div class="body"><span class="num"><span dir="ltr">02 / 03</span><span data-i18n="c2.lvl">Intermediate</span></span><h3 data-i18n="c2.t">Green waves</h3><p data-i18n="c2.p">Reading the waves, paddling out past the break, turns, and choosing the spot with the tide and the wind.</p><div class="meta"><span class="chip" data-i18n="c2.m1">2 h 30</span><span class="chip" data-i18n="c2.m2">4 people max</span></div></div>
+      </article>
+      <article class="course" data-tilt>
+        <figure class="frame"><img src="images/course-video.jpg" alt="" data-i18n-attr="alt:c3.alt" loading="lazy"></figure>
+        <div class="body"><span class="num"><span dir="ltr">03 / 03</span><span data-i18n="c3.lvl">All levels</span></span><h3 data-i18n="c3.t">Video coaching</h3><p data-i18n="c3.p">We film your session from the beach, then review it frame by frame over a mint tea.</p><div class="meta"><span class="chip" data-i18n="c3.m1">3 h</span><span class="chip" data-i18n="c3.m2">1 to 3 people</span></div></div>
+      </article>
+      <div class="h-end"></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker" data-reveal data-i18n="prices.k">Prices</span><h2 class="h2" data-split data-i18n="prices.t">Simple and <span class="acc">clear</span>.</h2></div>
+      <p class="lead" data-reveal data-i18n="prices.p">Wetsuit, board, transport and photos are included in every package.</p>
+    </div>
+    <div class="prices">
+      <div class="plan" data-reveal><span class="idx">01</span><h3 data-i18n="p1.t">Discovery session</h3><div class="amount"><b>350</b><span data-i18n="p1.u">MAD / 2 h</span></div><ul><li data-i18n="p1.l1">Group of 6 max</li><li data-i18n="p1.l2">Full equipment</li><li data-i18n="p1.l3">Photos of your session</li></ul><a href="#book" class="btn btn-ink" data-i18n="p.choose">Choose</a></div>
+      <div class="plan pop" data-reveal><span class="pop-badge" data-i18n="p2.badge">Most chosen</span><span class="idx">02</span><h3 data-i18n="p2.t">5-day pack</h3><div class="amount"><b>1500</b><span data-i18n="p2.u">MAD</span></div><ul><li data-i18n="p2.l1">10 hours of lessons</li><li data-i18n="p2.l2">Daily transport included</li><li data-i18n="p2.l3">Video coaching included</li><li data-i18n="p2.l4">Level certificate</li></ul><a href="#book" class="btn btn-sun" data-i18n="p2.cta">Book the pack</a></div>
+      <div class="plan" data-reveal><span class="idx">03</span><h3 data-i18n="p3.t">Private lesson</h3><div class="amount"><b>600</b><span data-i18n="p3.u">MAD / 2 h</span></div><ul><li data-i18n="p3.l1">One coach just for you</li><li data-i18n="p3.l2">Flexible hours</li><li data-i18n="p3.l3">All levels</li></ul><a href="#book" class="btn btn-ink" data-i18n="p.choose">Choose</a></div>
+    </div>
+    <p class="note" data-i18n="prices.note">Demo prices for a concept site.</p>
+  </div>
+</section>
+
+<section class="day" id="day">
+  <div class="wrap day-grid">
+    <div class="day-sticky">
+      <span class="kicker" data-reveal data-i18n="day.k">Your day</span>
+      <h2 class="h2" data-split data-i18n="day.t">From pick-up to <span class="acc">mint tea</span>.</h2>
+      <p class="lead" data-reveal data-i18n="day.p">A typical morning lesson. Times move with the tide: we confirm the plan the evening before on WhatsApp.</p>
+    </div>
+    <ol class="tl">
+      <span class="tl-fill" aria-hidden="true"></span>
+      <li data-reveal><time>08:30</time><h3 data-i18n="d1.t">Pick-up</h3><p data-i18n="d1.p">We collect you from your hotel or apartment nearby.</p></li>
+      <li data-reveal><time>09:15</time><h3 data-i18n="d2.t">Beach briefing</h3><p data-i18n="d2.p">Warm-up, safety, and the day's conditions explained on the sand.</p></li>
+      <li data-reveal><time>09:30</time><h3 data-i18n="d3.t">Two hours in the water</h3><p data-i18n="d3.p">Your coach stays with you in the water and corrects every wave.</p></li>
+      <li data-reveal><time>11:30</time><h3 data-i18n="d4.t">Video review</h3><p data-i18n="d4.p">We watch your best waves together over a mint tea.</p></li>
+      <li data-reveal><time>12:30</time><h3 data-i18n="d5.t">Drop-off</h3><p data-i18n="d5.p">Back to your place, photos sent on WhatsApp the same day.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="head"><div><span class="kicker" data-reveal data-i18n="gal.k">Gallery</span><h2 class="h2" data-split data-i18n="gal.t">Life on the <span class="acc">coast</span>.</h2></div></div>
+    <div class="gallery">
+      <figure class="frame" data-parallax="7" data-reveal><img src="images/gallery-1.jpg" alt="" data-i18n-attr="alt:g1" loading="lazy"><figcaption data-i18n="g1">The village</figcaption></figure>
+      <figure class="frame" data-parallax="7" data-reveal><img src="images/gallery-2.jpg" alt="" data-i18n-attr="alt:g2" loading="lazy"><figcaption data-i18n="g2">Paddle out</figcaption></figure>
+      <figure class="frame" data-parallax="7" data-reveal><img src="images/gallery-3.jpg" alt="" data-i18n-attr="alt:g3" loading="lazy"><figcaption data-i18n="g3">The quiver</figcaption></figure>
+      <figure class="frame" data-parallax="7" data-reveal><img src="images/gallery-4.jpg" alt="" data-i18n-attr="alt:g4" loading="lazy"><figcaption data-i18n="g4">Fishing boats</figcaption></figure>
+      <figure class="frame" data-parallax="7" data-reveal><img src="images/gallery-5.jpg" alt="" data-i18n-attr="alt:g5" loading="lazy"><figcaption data-i18n="g5">Line-up</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div><span class="kicker" data-reveal data-i18n="faq.k">FAQ</span><h2 class="h2" data-split data-i18n="faq.t">Good <span class="acc">questions</span>.</h2><p class="lead" data-reveal data-i18n="faq.p">Another question? Send us a message on WhatsApp.</p></div>
+    <div data-reveal>
+      <details open><summary><span data-i18n="q1">I have never surfed. Can I join?</span><i></i></summary><p data-i18n="a1">Yes. Beginner sessions use sandy spots and small, soft waves, and the coach stays next to you.</p></details>
+      <details><summary><span data-i18n="q2">Do I need to know how to swim?</span><i></i></summary><p data-i18n="a2">You need to be comfortable in the water. The coach is always close and the equipment is adapted.</p></details>
+      <details><summary><span data-i18n="q3">What is the best season?</span><i></i></summary><p data-i18n="a3">You can surf all year. From October to April the swell is more regular; in summer the waves are smaller, which is ideal for beginners.</p></details>
+      <details><summary><span data-i18n="q4">Is transport included?</span><i></i></summary><p data-i18n="a4">Yes, from hotels and apartments in the area. For other places, ask us.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="book" style="padding-top:0">
+  <div class="wrap">
+    <div class="book" data-reveal>
+      <div>
+        <span class="kicker" data-i18n="book.k">Booking</span>
+        <h2 class="h2" data-split data-i18n="book.t">Ready to <span class="acc">paddle out</span>?</h2>
+        <p class="lead" data-i18n="book.p">Fill in the form: your request opens in WhatsApp with all the details, ready to send.</p>
+        <ul class="info">
+          <li><span data-i18n="book.i1k">Where</span><span data-i18n="book.i1v">Main beach, pick-up included</span></li>
+          <li><span data-i18n="book.i2k">When</span><span data-i18n="book.i2v">Every day, 8:00 – 19:00</span></li>
+          <li><span data-i18n="book.i3k">Phone</span><span dir="ltr">+212 6 00 00 00 00</span></li>
+        </ul>
+      </div>
+      <form data-wa="wa.msg">
+        <div class="row">
+          <label><span data-i18n="fm.name">First name</span><input name="name" required data-i18n-attr="placeholder:fm.name.ph"></label>
+          <label><span data-i18n="fm.date">Date</span><input name="date" type="date" required></label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fm.course">Course</span><select name="course"><option data-i18n="p1.t">Discovery session</option><option data-i18n="p2.t">5-day pack</option><option data-i18n="p3.t">Private lesson</option><option data-i18n="c3.t">Video coaching</option></select></label>
+          <label><span data-i18n="fm.level">Level</span><select name="level"><option data-i18n="lv1">Never surfed</option><option data-i18n="lv2">Beginner</option><option data-i18n="lv3">Intermediate</option><option data-i18n="lv4">Advanced</option></select></label>
+        </div>
+        <div class="row">
+          <label><span data-i18n="fm.people">People</span><input name="people" type="number" min="1" max="12" value="1"></label>
+          <label><span data-i18n="fm.pickup">Pick-up place</span><input name="pickup" data-i18n-attr="placeholder:fm.pickup.ph"></label>
+        </div>
+        <button class="btn btn-sun" type="submit" data-magnetic><span data-i18n="fm.send">Send on WhatsApp</span><span class="arr">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Swell Surf Lab</span>
+    <span data-i18n="foot.demo">Concept site for a fictional business. Contact details are not real. Images are AI-generated.</span>
+    <span><span data-i18n="foot.by">Design &amp; code</span> · <a href="../">OBSIDIA</a></span>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/212600000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg></a>
+
+<script src="i18n.js"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/kit.js"></script>
+<script>
+/* Swell lines: 14 layered sine waves drawn on a canvas over the hero photo.
+   The pointer lifts the waves near it. Pauses when the hero is off screen. */
+(function(){
+  const c=document.querySelector('.swell'),x=c.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w,h,dpr,t=0,mx=-9999,visible=true,raf;
+  const size=()=>{dpr=Math.min(devicePixelRatio,2);w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)};
+  size();addEventListener('resize',size);
+  c.parentElement.addEventListener('pointermove',e=>{mx=e.clientX},{passive:true});
+  c.parentElement.addEventListener('pointerleave',()=>{mx=-9999});
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!reduce)loop()}).observe(c);
+  function draw(){
+    x.clearRect(0,0,w,h);
+    const N=14;
+    for(let i=0;i<N;i++){
+      const p=i/(N-1),base=h*.22+p*h*.78,amp=6+p*22,a=.05+p*.22;
+      x.beginPath();
+      for(let px=0;px<=w;px+=8){
+        const d=Math.exp(-((px-mx)**2)/(2*160**2));
+        const y=base+Math.sin(px*.006+t*.9+i*.55)*amp+Math.sin(px*.013-t*.6+i)*amp*.45-d*28*(1-p*.4);
+        px?x.lineTo(px,y):x.moveTo(px,y);
+      }
+      x.strokeStyle=i===N-4?'rgba(255,170,110,'+(a+.25)+')':'rgba(238,243,239,'+a+')';
+      x.lineWidth=i===N-4?1.4:1;
+      x.stroke();
+    }
+  }
+  function loop(){cancelAnimationFrame(raf);if(!visible)return;t+=.012;draw();raf=requestAnimationFrame(loop)}
+  reduce?draw():loop();
+})();
+
+/* Hero photo drifts slower than the page (parallax), courses scroll sideways
+   on desktop, and the day timeline line fills as you scroll. */
+addEventListener('load',()=>{
+  if(!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gsap.to('.hero-media img',{yPercent:12,scale:1.06,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero .wrap',{yPercent:-12,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'center center',end:'bottom top',scrub:true}});
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:1001px)',()=>{
+    const track=document.querySelector('.h-track');
+    const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
+    gsap.to(track,{x:()=>(document.documentElement.dir==='rtl'?1:-1)*dist(),ease:'none',
+      scrollTrigger:{trigger:'.courses',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.8,invalidateOnRefresh:true}});
+  });
+  gsap.to('.tl-fill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'.tl',start:'top 70%',end:'bottom 60%',scrub:true}});
+});
+</script>
+</body>
+</html>
