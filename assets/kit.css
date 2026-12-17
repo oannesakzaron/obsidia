@@ -1,0 +1,57 @@
+/* OBSIDIA site kit — shared pieces. Each site sets its own tokens:
+   --kit-ink (dark), --kit-paper (light), --kit-accent */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wi{display:inline-block;will-change:transform}
+
+/* Arabic: letter-spacing breaks the joins between letters, so it is always 0 */
+[dir=rtl] *{letter-spacing:0!important}
+
+/* language switcher */
+.lang{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);font:500 12px/1 var(--f-mono,ui-monospace,monospace)}
+.lang button{all:unset;cursor:pointer;padding:8px 10px;border-radius:999px;letter-spacing:.08em;opacity:.65;transition:opacity .25s,background .25s,color .25s}
+.lang button:hover{opacity:1}
+.lang button.on{opacity:1;background:var(--kit-accent);color:var(--kit-on-accent,#fff)}
+.lang button:focus-visible{outline:2px solid var(--kit-accent);outline-offset:2px}
+.lang button[data-lang=ar]{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:13px;letter-spacing:0}
+
+/* page curtain used when the language changes */
+.veil{position:fixed;inset:0;z-index:200;background:var(--kit-ink);display:none;transform:scaleY(0)}
+
+/* first-load preloader */
+.preloader{position:fixed;inset:0;z-index:300;background:var(--kit-ink);color:var(--kit-paper);display:grid;place-items:center}
+.pre-in{display:grid;gap:18px;justify-items:center;font:500 12px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.3em;text-transform:uppercase}
+.pre-line{width:min(220px,50vw);height:1px;background:color-mix(in srgb,var(--kit-paper) 20%,transparent);overflow:hidden}
+.pre-line i{display:block;height:100%;background:var(--kit-accent);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .pre-line i{transform-origin:right}
+
+/* cursor light: a soft glow that follows the pointer (desktop only) */
+.cursor-light{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;background:radial-gradient(closest-side,var(--kit-glow,rgba(255,180,100,.16)),transparent);mix-blend-mode:var(--kit-glow-blend,screen)}
+
+/* scroll progress */
+.progress{position:fixed;inset:0 0 auto;height:2px;z-index:120;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--kit-accent);transform:scaleX(0);transform-origin:left}
+[dir=rtl] .progress i{transform-origin:right}
+
+/* card spotlight that follows the pointer (set by data-tilt) */
+[data-tilt]{position:relative;transform-style:preserve-3d}
+[data-tilt]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.14),transparent 45%)}
+[data-tilt]:hover::after{opacity:1}
+
+[data-reveal]{opacity:0}
+.no-js [data-reveal]{opacity:1}
+
+/* demo label: these are concept sites for fictional businesses */
+.demo-flag{font:500 10px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px dashed currentColor;opacity:.7;white-space:nowrap}
+@media (max-width:720px){.demo-flag{display:none}}
+[dir=rtl] .demo-flag{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:12px}
+
+/* arrows point the reading direction */
+.arr{display:inline-block}
+[dir=rtl] .arr{transform:scaleX(-1)}
+
+/* WhatsApp button */
+.wa{position:fixed;inset-inline-end:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.7);z-index:90;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.wa:hover{transform:scale(1.08) rotate(-6deg)}
+.wa svg{width:28px;height:28px;fill:#fff}
+
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1!important}.cursor-light{display:none}}
