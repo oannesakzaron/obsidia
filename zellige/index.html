@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zellige Wall — OBSIDIA</title>
+<meta name="description" content="A website built like a Moroccan zellige wall: 3D tiles that flip on scroll and follow your cursor. Real code by OBSIDIA, not AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500&family=IBM+Plex+Sans+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ob:#0A0A0B;--gr:#141417;--em:#FF6A1A;--am:#FFB366;--iv:#F4EFE8;--as:#8D8A86}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ob)}
+body{background:var(--ob);color:var(--iv);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.28em;color:var(--as);background:linear-gradient(rgba(10,10,11,.85),rgba(10,10,11,0))}
+.hud a{color:var(--iv);text-decoration:none}
+.hud b{color:var(--am);font-weight:500}
+.spacer{height:260vh}
+.hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:5;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;color:var(--am);transition:opacity .4s}
+section.info{position:relative;z-index:6;background:var(--ob);border-top:1px solid rgba(244,239,232,.1);padding:90px 24px 70px}
+.info .in{max-width:980px;margin:0 auto}
+.info .k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.3em;color:var(--am)}
+.info h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(2.4rem,7vw,4.6rem);letter-spacing:-.04em;line-height:1;margin:16px 0}
+.info h2 i{font-family:'Instrument Serif',serif;font-weight:400;color:var(--am)}
+.info .ar{font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;color:var(--am);font-size:1.3rem;margin-bottom:34px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 40px}
+.card{border:1px solid rgba(244,239,232,.12);border-radius:18px;padding:22px;background:var(--gr)}
+.card small{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.24em;color:var(--am)}
+.card p{color:#bdb7af;margin-top:10px;line-height:1.55;font-size:.95rem}
+pre{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:#0e0e11;border:1px solid rgba(255,179,102,.25);border-radius:16px;padding:20px;overflow:auto;color:var(--iv)}
+pre .k{color:#FF8A4C}pre .s{color:var(--am)}pre .c{color:#6f6c69}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:14px;white-space:nowrap;padding:18px 30px;border-radius:999px;border:1.5px solid var(--am);background:rgba(255,106,26,.14);color:var(--iv);text-decoration:none;font-weight:500}
+.cta b{font-family:Syne,sans-serif;color:var(--am);letter-spacing:.12em}
+footer{margin-top:60px;color:var(--as);font-size:.85rem}
+footer a{color:var(--iv)}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-label="3D zellige wall: tiles flip on scroll to reveal a website"></canvas>
+<div class="hud"><a href="../">OBSIDIA</a><span>ZELLIGE <b>WALL</b></span></div>
+<div class="hint" id="hint">SCROLL ↓</div>
+<div class="spacer"></div>
+<section class="info">
+ <div class="in">
+  <div class="k">HOW IT'S BUILT</div>
+  <h2>Real code. <i>Not AI.</i></h2>
+  <p class="ar">هادشي كود حقيقي، ماشي AI.</p>
+  <div class="grid">
+   <div class="card"><small>01 · THE WALL</small><p>Every tile is its own 3D mesh in Three.js. The front shows a zellige pattern drawn with Canvas, the back shows one slice of a website.</p></div>
+   <div class="card"><small>02 · THE FLIP</small><p>Your scroll position turns each tile 180°. A small delay per row and column makes the wave.</p></div>
+   <div class="card"><small>03 · THE CURSOR</small><p>Tiles near your cursor (or finger) tilt towards it, and a warm light follows you.</p></div>
+  </div>
+<pre><span class="c">// the flip wave</span>
+tiles.<span class="k">forEach</span>((t) => {
+  <span class="k">const</span> delay = (t.col + t.row) * <span class="s">0.022</span>;
+  t.rotation.y = Math.PI * <span class="k">ease</span>(scroll - delay);
+});</pre>
+  <p style="margin-top:36px;color:#bdb7af">Want this on your site?</p>
+  <a class="cta" href="https://www.instagram.com/obsidia.web/" target="_blank" rel="noopener">Send <b>START</b> on Instagram →</a>
+  <footer>Designed and coded by OBSIDIA · <a href="../">See more work</a></footer>
+ </div>
+</section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),P=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,x)=>a+(b-a)*x;
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const portrait=innerHeight>innerWidth;
+const COLS=portrait?10:20,ROWS=portrait?18:12,TS=.25,WW=COLS*TS,WH=ROWS*TS,AW=COLS*100,AH=ROWS*100;
+
+function cvs(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function star(x,cx,cy,R,rot=0){const ri=R*.7654;x.beginPath();for(let k=0;k<16;k++){const a=rot+k*Math.PI/8,r=k%2?ri:R;x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);}x.closePath();}
+function drawZellige(c){const x=c.getContext('2d');x.fillStyle='#0d0d10';x.fillRect(0,0,AW,AH);const U=300;
+ for(let gy=-1;gy<=AH/U+1;gy++)for(let gx=-1;gx<=AW/U+1;gx++){const cx=gx*U+(gy%2?U/2:0),cy=gy*U*.9;
+  star(x,cx,cy,128,Math.PI/8);x.fillStyle='#FF6A1A';x.fill();x.lineWidth=7;x.strokeStyle='#F4EFE8';x.stroke();
+  star(x,cx,cy,74,Math.PI/8);x.fillStyle='#0A0A0B';x.fill();x.lineWidth=5;x.strokeStyle='#FFB366';x.stroke();
+  x.beginPath();x.arc(cx,cy,24,0,7);x.fillStyle='#F4EFE8';x.fill();
+  const sx=cx+U/2,sy=cy+U*.45;star(x,sx,sy,46,0);x.fillStyle='#FFB366';x.fill();x.lineWidth=5;x.strokeStyle='#F4EFE8';x.stroke();
+  x.strokeStyle='rgba(244,239,232,.85)';x.lineWidth=6;x.beginPath();x.moveTo(cx+128,cy);x.lineTo(sx-46,sy);x.stroke();}
+ for(let i=0;i<AW*AH/40;i++){x.fillStyle=`rgba(255,255,255,${rnd()*.06})`;x.fillRect(rnd()*AW,rnd()*AH,2,2);}}
+function khatam(x,cx,cy,R){x.save();x.translate(cx,cy);for(let k=0;k<5;k++){star(x,0,0,R-k*R*.176,Math.PI/8);x.lineWidth=k?4:8;x.strokeStyle=k%2?'#FFB366':'#FF6A1A';if(!k){const g=x.createRadialGradient(0,0,20,0,0,R);g.addColorStop(0,'rgba(255,106,26,.55)');g.addColorStop(1,'rgba(255,106,26,.08)');x.fillStyle=g;x.fill();}x.stroke();}star(x,0,0,R*.29,0);x.fillStyle='#F4EFE8';x.fill();x.restore();}
+function drawSite(c){const x=c.getContext('2d');x.fillStyle='#0B0B0D';x.fillRect(0,0,AW,AH);
+ x.strokeStyle='rgba(255,179,102,.06)';x.lineWidth=2;for(let i=0;i<=AW;i+=100){x.beginPath();x.moveTo(i,0);x.lineTo(i,AH);x.stroke();}
+ x.fillStyle='#F4EFE8';x.font='800 46px Syne';x.fillText('OBSIDIA',70,120);x.font='500 30px Inter';x.fillStyle='#8D8A86';x.textAlign='right';x.fillText('Work    Studio    Contact',AW-70,118);x.textAlign='left';
+ x.fillStyle='rgba(244,239,232,.12)';x.fillRect(70,165,AW-140,2);
+ const top=portrait?300:330;x.fillStyle='#FFB366';x.font='500 28px "JetBrains Mono"';x.fillText('ZELLIGE SERIES — 01',70,top);
+ const big=portrait?170:200;x.fillStyle='#F4EFE8';x.font=`800 ${big}px Syne`;x.fillText('Made',62,top+big+20);x.fillText('of',62,top+big*2+20);
+ x.fillStyle='#FFB366';x.font=`italic ${big*1.3}px "Instrument Serif"`;x.fillText('zellige.',56,top+big*3+40);
+ const py=top+big*3+130;x.fillStyle='#bdb7af';x.font='400 40px Inter';['A website built like a Moroccan wall:',`${COLS*ROWS} tiles, one star, real code.`].forEach((l,i)=>x.fillText(l,70,py+i*58));
+ x.beginPath();x.roundRect(70,py+110,420,104,52);x.fillStyle='#FF6A1A';x.fill();x.fillStyle='#0A0A0B';x.font='700 38px Inter';x.fillText('Explore the wall  →',114,py+176);
+ if(portrait)khatam(x,AW/2,AH-260,200);else khatam(x,AW*.74,AH*.52,380);}
+
+const canvas=document.getElementById('gl');
+const R=new THREE.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene();S.background=new THREE.Color(0x060607);
+const cam=new THREE.PerspectiveCamera(38,1,.05,80);
+S.add(new THREE.HemisphereLight(0x3a3a44,0x050505,.9));const key=new THREE.DirectionalLight(0xffe6cc,1.6);key.position.set(2.5,3.5,6);S.add(key);
+const curL=new THREE.PointLight(0xffb366,0,3.5,1.6);S.add(curL);
+
+const wall=new THREE.Group();S.add(wall);const tiles=[];
+function build(){const zC=cvs(AW,AH),wC=cvs(AW,AH);drawZellige(zC);drawSite(wC);
+ const zT=new THREE.CanvasTexture(zC),wT=new THREE.CanvasTexture(wC);[zT,wT].forEach(t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();});
+ const front=new THREE.MeshPhysicalMaterial({map:zT,roughness:.18,clearcoat:1,clearcoatRoughness:.1}),back=new THREE.MeshBasicMaterial({map:wT,color:0xe4e4e4}),side=new THREE.MeshStandardMaterial({color:0x1a1410,roughness:.5});
+ for(let j=0;j<ROWS;j++)for(let i=0;i<COLS;i++){const g=new THREE.BoxGeometry(TS*.955,TS*.955,.05),uv=g.attributes.uv;
+  const u0=i/COLS,u1=(i+1)/COLS,v1=1-j/ROWS,v0=1-(j+1)/ROWS;for(let f=4;f<6;f++)for(let k=0;k<4;k++){const n=f*4+k;uv.setXY(n,lerp(u0,u1,uv.getX(n)),lerp(v0,v1,uv.getY(n)));}
+  const m=new THREE.Mesh(g,[side,side,side,side,front,back]);const px=-WW/2+TS*(i+.5),py=WH/2-TS*(j+.5);m.position.set(px,py,0);m.userData={i,j,px,py,r:rnd()};wall.add(m);tiles.push(m);}
+ const plate=new THREE.Mesh(new THREE.PlaneGeometry(WW+.06,WH+.06),new THREE.MeshStandardMaterial({color:0x0b0a09,roughness:.9}));plate.position.z=-.06;wall.add(plate);}
+
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;
+ const vf=2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));const dH=(WH*1.04)/vf,dW=(WW*1.04)/(vf*cam.aspect);cam.position.set(0,0,Math.max(dH,dW));cam.lookAt(0,0,0);cam.updateProjectionMatrix();}
+addEventListener('resize',resize);
+
+// pointer → wall coords
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3();
+let ptr=null,ptrT=[0,0],ptrS=[0,0],ptrOn=0;
+function onPtr(e){const p=e.touches?e.touches[0]:e;ndc.set(p.clientX/innerWidth*2-1,-(p.clientY/innerHeight)*2+1);ray.setFromCamera(ndc,cam);if(ray.ray.intersectPlane(plane,hit)){ptrT=[hit.x,hit.y];ptr=true;}}
+addEventListener('pointermove',onPtr,{passive:true});addEventListener('touchmove',onPtr,{passive:true});
+document.addEventListener('pointerleave',()=>ptr=false);
+
+const t0=performance.now();let flip=0;
+function frame(){const t=(performance.now()-t0)/1000;
+ const max=document.querySelector('.spacer').offsetHeight-innerHeight*.2;const sp=cl(scrollY/max);flip+=(sp-flip)*.12;
+ document.getElementById('hint').style.opacity=sp>.05?0:1;
+ ptrOn+=((ptr?1:0)-ptrOn)*.08;ptrS[0]+=(ptrT[0]-ptrS[0])*.15;ptrS[1]+=(ptrT[1]-ptrS[1])*.15;
+ const asm=reduce?1:eio(P(t,.2,2.2));
+ for(const m of tiles){const {i,j,px,py,r}=m.userData;const d=(i+(ROWS-1-j))/(COLS+ROWS)*.45;const f=eio(P(flip*1.45-d,0,.55));
+  let rx=0,ry=Math.PI*f,z=Math.sin(Math.PI*f)*.14+(r-.5)*1.6*(1-asm);
+  const dx=px-ptrS[0],dy=py-ptrS[1],inf=Math.exp(-(dx*dx+dy*dy)/.3)*ptrOn;rx+=dy*inf*1.5;ry+=-dx*inf*1.5;z+=.25*inf;
+  m.rotation.set(rx,ry,0);m.position.z=z;}
+ wall.rotation.y=(1-asm)*-.5;
+ curL.intensity=6*ptrOn;curL.position.set(ptrS[0],ptrS[1],.6);
+ R.render(S,cam);requestAnimationFrame(frame);}
+document.fonts.load('800 40px Syne').then(()=>Promise.all(['italic 40px "Instrument Serif"','500 40px "JetBrains Mono"','400 40px Inter','700 40px Inter'].map(f=>document.fonts.load(f)))).then(()=>{build();resize();frame();});
+</script>
+</body>
+</html>
