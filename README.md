@@ -1,9 +1,5 @@
-# OBSIDIA — Web Demos
+# OBSIDIA
 
-Portfolio of demo websites for small businesses.
+- `guide/` — free guide "سيت منظّم: الدليل الكامل" (14 pages, score card, PDF).
 
-- `surf-school/` — surf school (Swell Surf Lab)
-- `cafe-restaurant/` — café-restaurant (Café Zitoun)
-- `dental-clinic/` — dental clinic (Clinique Sourire)
-
-All businesses, addresses and phone numbers are fictional. Images are AI-generated. Static HTML/CSS/JS, no build step.
+Static HTML, no build step. The root page redirects to `guide/`.
